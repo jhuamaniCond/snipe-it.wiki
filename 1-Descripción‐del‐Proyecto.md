@@ -7,7 +7,7 @@ El sistema proporciona funcionalidades para administrar hardware, licencias de s
 
 ---
 
-## 2. Objetivo del software
+## 1.2 Objetivo del software
 
 El objetivo principal de Snipe-IT es ofrecer una solución empresarial libre, gratuita y autoalojable que reemplace las hojas de cálculo y sistemas propietarios de gestión de inventario TI.
 
@@ -22,7 +22,7 @@ El objetivo principal de Snipe-IT es ofrecer una solución empresarial libre, gr
 
 ---
 
-## 3. Tipo de sistema empresarial
+## 1.3 Tipo de sistema empresarial
 
 Snipe-IT se clasifica como un sistema de información empresarial de tipo **EAM (Enterprise Asset Management)**, específicamente en la subcategoría **ITAM (IT Asset Management)**.
 
@@ -32,7 +32,7 @@ El sistema implementa un modelo **multi-tenant a nivel de compañías** mediante
 
 ---
 
-## 4. Licencia AGPL-3.0
+## 1.4 Licencia AGPL-3.0
 
 Snipe-IT se distribuye bajo la licencia **GNU Affero General Public License v3.0 (AGPL-3.0-or-later)**, según se declara tanto en el archivo `LICENSE` del repositorio como en el campo `license` del archivo `composer.json`.
 
@@ -49,7 +49,7 @@ La licencia AGPL-3.0 difiere de la MIT en que impone la obligación de compartir
 
 ---
 
-## 5. Comunidad open source
+## 1.5 Comunidad open source
 
 Snipe-IT cuenta con una comunidad activa y robusta:
 
@@ -63,7 +63,7 @@ Snipe-IT cuenta con una comunidad activa y robusta:
 
 ---
 
-## 6. Importancia del proyecto académico
+## 1.6 Importancia del proyecto académico
 
 Este sistema constituye un caso de estudio adecuado para un proyecto de pruebas de software porque:
 
