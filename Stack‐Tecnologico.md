@@ -1,6 +1,4 @@
-# 2. Stack Tecnológico
-
-## 2.1 Resumen General
+## Resumen General
 
 | Capa | Tecnología | Detalle |
 |---|---|---|
@@ -18,7 +16,7 @@
 
 ---
 
-## 2.2 Dependencias Backend Principales
+## 1 Dependencias Backend Principales
 
 | Paquete | Propósito |
 |---|---|
@@ -36,7 +34,7 @@
 
 ---
 
-## 2.3 Dependencias Frontend
+## 2 Dependencias Frontend
 
 | Paquete | Función |
 |---|---|
@@ -49,7 +47,7 @@
 
 ---
 
-## 2.4 Base de Datos
+## 3 Base de Datos
 
 Motores soportados:
 
