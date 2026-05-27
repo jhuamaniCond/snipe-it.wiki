@@ -41,12 +41,12 @@ Este espacio documenta el análisis técnico del sistema open source **Snipe-IT*
 
 ## Contenido del Wiki
 
-- [[Descripción-del-Proyecto]]
-- [[Stack-Tecnologico]]
-- [[Arquitectura-del-Sistema]]
-- [[Estructura-del-Repositorio]]
-- [[Modulos-Principales]]
-- [[Arquitectura-DevOps]]
-- [[Componentes-Criticos-para-Pruebas]]
-- [[Conclusion-Tecnica]]
+- [[1.Descripción del Proyecto]]
+- [[2.Stack Tecnologico]]
+- [[3.Arquitectura del Sistema]]
+- [[4.Estructura del Repositorio]]
+- [[5.Modulos Principales]]
+- [[6.Arquitectura DevOps]]
+- [[7.Componentes Criticos para Pruebas]]
+- [[8.Conclusion Tecnica]]
 
