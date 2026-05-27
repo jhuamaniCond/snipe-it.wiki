@@ -1,5 +1,5 @@
 
-## 1. ¿Qué es Snipe-IT?
+## 1.1 ¿Qué es Snipe-IT?
 
 Snipe-IT es una aplicación web de código abierto diseñada para la gestión de activos de TI (IT Asset Management — ITAM). Desarrollada y mantenida por la empresa **Grokability, Inc.**, permite a las organizaciones llevar un control completo del ciclo de vida de sus activos tecnológicos: desde la adquisición y asignación hasta la depreciación y baja.
 
