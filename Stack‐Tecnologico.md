@@ -16,7 +16,7 @@
 
 ---
 
-## 1 Dependencias Backend Principales
+## 1. Dependencias Backend Principales
 
 | Paquete | Propósito |
 |---|---|
@@ -34,7 +34,7 @@
 
 ---
 
-## 2 Dependencias Frontend
+## 2. Dependencias Frontend
 
 | Paquete | Función |
 |---|---|
@@ -47,7 +47,7 @@
 
 ---
 
-## 3 Base de Datos
+## 3. Base de Datos
 
 Motores soportados:
 
