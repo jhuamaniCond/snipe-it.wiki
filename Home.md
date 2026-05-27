@@ -4,7 +4,7 @@
 **Proceso de Pruebas de Software aplicado a un Producto Open Source**
 
 ## Rol
-**Integrante 2 — Analista del Producto / Arquitectura**
+**Integrante 2: Turpo Huanca, Wilson — Analista del Producto / Arquitectura**
 
 ## Datos del producto analizado
 - **Versión:** v8.5.1-pre
