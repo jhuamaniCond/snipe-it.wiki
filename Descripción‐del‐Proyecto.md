@@ -1,4 +1,3 @@
-# Descripción del Proyecto
 
 ## 1. ¿Qué es Snipe-IT?
 
