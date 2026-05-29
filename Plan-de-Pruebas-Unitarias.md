@@ -13,14 +13,7 @@ Este documento define la estrategia y planificación de pruebas unitarias para l
 
 ## 2. Alcance del Plan
 
-### 2.1 Objetivos
-- ✅ Garantizar la calidad del código en los módulos críticos del sistema
-- ✅ Identificar y prevenir regresiones en funcionalidades clave
-- ✅ Documentar comportamientos esperados de las clases principales
-- ✅ Facilitar el mantenimiento y refactorización del código
-- ✅ Establecer una base sólida para pruebas continuas (CI/CD)
-
-### 2.2 Módulos en Alcance
+### 2.1 Módulos en Alcance
 
 | Módulo | Clase Principal | Ruta | Responsabilidad |
 |--------|-----------------|------|-----------------|
@@ -28,7 +21,7 @@ Este documento define la estrategia y planificación de pruebas unitarias para l
 | **User** | `App\Models\User` | `app/Models/User.php` | Gestión de usuarios, autenticación y permisos |
 | **License** | `App\Models\License` | `app/Models/License.php` | Gestión de licencias de software y asignación de seats |
 
-### 2.3 Módulos Fuera de Alcance
+### 2.2 Módulos Fuera de Alcance
 - Tests de integración (Feature tests) - Se harán en fase posterior
 - Tests de API REST - Se harán en fase posterior
 - Tests de interfaces de usuario (UI tests) - Se harán en fase posterior
