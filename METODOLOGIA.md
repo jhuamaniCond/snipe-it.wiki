@@ -1,0 +1,15 @@
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Metodología</h1><p><strong>Integrante 5: Documentación y GitHub Pages</strong></p><hr><h1>Metodología de Trabajo del Proyecto</h1><h2>Introducción</h2><p>Para el desarrollo del proyecto de pruebas de software aplicado al sistema Open Source <strong>Snipe-IT</strong>, el equipo adoptará una metodología basada en los principios de <strong>Scrum</strong> y <strong>DevOps</strong>, con el objetivo de organizar eficientemente el trabajo, mejorar la colaboración entre los integrantes y asegurar la calidad de los entregables durante cada Sprint.</p><p>La combinación de estas prácticas permitirá gestionar adecuadamente las actividades de análisis, documentación, diseño de pruebas, implementación y validación del software.</p><hr><h1>1. Aplicación de Scrum</h1><p>Scrum será utilizado como marco de trabajo ágil para planificar, organizar y controlar el desarrollo del proyecto.</p><h2>Objetivos de Scrum</h2><ul><li><p>Organizar el trabajo mediante Sprints.</p></li><li><p>Mantener una comunicación constante entre los integrantes.</p></li><li><p>Facilitar el seguimiento del progreso.</p></li><li><p>Detectar y resolver impedimentos oportunamente.</p></li><li><p>Entregar resultados incrementales en cada hito del proyecto.</p></li></ul><hr><h2>Roles del Equipo</h2>
+Integrante | Rol
+-- | --
+Integrante 1 | Scrum Master / Líder de Sprint
+Integrante 2 | Analista del Producto y Arquitectura
+Integrante 3 | Planificador de Pruebas Unitarias (Módulos Core)
+Integrante 4 | Planificador de Pruebas Unitarias (Módulos Secundarios)
+Integrante 5 | Documentación y GitHub Pages
+Integrante 6 | Entorno de Desarrollo y Configuración
+
+<hr><h2>Flujo de Trabajo</h2><ol><li><p>Creación de tareas en GitHub Issues.</p></li><li><p>Planificación mediante GitHub Projects.</p></li><li><p>Desarrollo de funcionalidades y documentación.</p></li><li><p>Actualización continua del Wiki.</p></li><li><p>Ejecución de pruebas unitarias.</p></li><li><p>Revisión de resultados.</p></li><li><p>Publicación de entregables en GitHub Pages.</p></li></ol><hr><h1>Beneficios Esperados</h1><p>La aplicación conjunta de Scrum y DevOps permitirá:</p><ul><li><p>Mejor organización del proyecto.</p></li><li><p>Comunicación efectiva entre integrantes.</p></li><li><p>Seguimiento continuo del progreso.</p></li><li><p>Mayor calidad en la documentación.</p></li><li><p>Mejor control de versiones.</p></li><li><p>Preparación adecuada para las fases de pruebas del sistema Snipe-IT.</p></li></ul><hr><h1>Conclusión</h1><p>La adopción de Scrum y DevOps proporcionará una estructura de trabajo colaborativa y organizada para el desarrollo del proyecto, facilitando la planificación, ejecución y control de las actividades relacionadas con el proceso de pruebas de software sobre Snipe-IT.</p></body></html><!--EndFragment-->
+</body>
+</html>
