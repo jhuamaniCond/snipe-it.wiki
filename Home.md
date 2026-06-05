@@ -53,7 +53,7 @@ Este espacio documenta el análisis técnico del sistema open source **Snipe-IT*
 
 ## Pruebas
 * [[Plan de Pruebas Unitarias]]
-* [[Plan de Pruebas Unitarias - Módulos...]]
+* [[Plan de Pruebas Unitarias ‐ Módulos Secundarios]]
 * [[7.Componentes Criticos para Pruebas]]
 
 ## Cierre
