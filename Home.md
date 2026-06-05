@@ -49,7 +49,7 @@ Este espacio documenta el análisis técnico del sistema open source **Snipe-IT*
 * [[5.Modulos Principales]]
 * [[6.Arquitectura DevOps]]
 * [[9. Metodología]]
-* [[Seguridad y Autenticación en Snipe-IT]]
+* [[Seguridad y Autenticación en Snipe‐IT]]
 
 ## Pruebas
 * [[Plan de Pruebas Unitarias]]
