@@ -1,0 +1,20 @@
+## Snipe-IT Wiki
+
+* [[Home]]
+* [[Descripción del Proyecto]]
+* [[2.Stack Tecnologico]]
+* [[3.Arquitectura del Sistema]]
+* [[4.Estructura del Repositorio]]
+* [[5.Modulos Principales]]
+* [[6.Arquitectura DevOps]]
+* [[9. Metodología]]
+* [[Seguridad y Autenticación en Snipe-IT]]
+
+## Pruebas
+* [[Plan de Pruebas Unitarias]]
+* [[Plan de Pruebas Unitarias - Módulos...]]
+* [[7.Componentes Criticos para Pruebas]]
+
+## Cierre
+* [[10.Cronograma de Sprints]]
+* [[8.Conclusion Tecnica]]
