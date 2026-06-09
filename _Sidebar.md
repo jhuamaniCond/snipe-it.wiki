@@ -1,7 +1,7 @@
 ## Snipe-IT Wiki
 
 * [[Home]]
-* [[Descripción del Proyecto]]
+* [[1.Descripción del Proyecto]]
 * [[2.Stack Tecnologico]]
 * [[3.Arquitectura del Sistema]]
 * [[4.Estructura del Repositorio]]
