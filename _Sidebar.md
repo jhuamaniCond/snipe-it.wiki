@@ -13,6 +13,7 @@
 ## Pruebas
 * [[Plan de Pruebas Unitarias]]
 * [[Plan de Pruebas Unitarias - Módulos...]]
+* [[Informe de Pruebas Unitarias]]
 * [[7.Componentes Criticos para Pruebas]]
 
 ## Cierre
