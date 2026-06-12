@@ -9,6 +9,7 @@
 * [[6.Arquitectura DevOps]]
 * [[9. Metodología]]
 * [[Seguridad y Autenticación en Snipe-IT]]
+* [[Diagnóstico Inicial del Repositorio]]
 
 ## Pruebas
 * [[Plan de Pruebas Unitarias]]
