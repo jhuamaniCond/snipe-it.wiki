@@ -8,7 +8,7 @@
 * [[Modulos Principales]]
 * [[Arquitectura DevOps]]
 * [[Metodología]]
-* [[Seguridad y Autenticación en Snipe-IT]]
+* [[Seguridad y Autenticación en Snipe‐IT]]
 * [[Diagnóstico Inicial del Repositorio]]
 
 ## Pruebas
