@@ -14,6 +14,7 @@
 ## Pruebas
 * [[Plan de Pruebas Unitarias]]
 * [[Plan de Pruebas Unitarias - Módulos...]]
+* [[Plan de Pruebas de Integración
 * [[Informe de Pruebas Unitarias]]
 * [[Diseño de Casos de Pruebas ‐ Caja Negra]]
 * [[7.Componentes Criticos para Pruebas]]
