@@ -1,4 +1,4 @@
-# Informe de Pruebas Unitarias — Snipe-IT (Sprint 2)
+# Plan de Distribucion — Snipe-IT (Sprint 2)
 
 **Producto:** Snipe-IT — Sistema de Gestión de Activos de TI  
 **Asignatura:** Pruebas de Software  
