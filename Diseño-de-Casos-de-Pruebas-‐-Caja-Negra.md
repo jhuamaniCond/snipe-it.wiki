@@ -1,16 +1,4 @@
-# UNSA
-**Universidad Nacional de San Agustín**
-"AÑO DE LA RECUPERACIÓN Y CONSOLIDACIÓN DE LA ECONOMÍA PERUANA"
-
-**FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS**
-**ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS**
-
-## Documento de Diseño de Casos de Pruebas
-
-**ASIGNATURA:** Pruebas de Software
-**DOCENTE:** Ing. Robert Edison Arisaca Mamani
-**PRODUCTO:** Snipe-IT — Sistema de Gestión de Activos de TI
-**SEMESTRE:** 2026-A
+# Documento de Diseño de Casos de Pruebas
 
 **INTEGRANTES:**
 *   Huamani Condori, Jeanpiero Sixto (Scrum Master / QA Lead)
