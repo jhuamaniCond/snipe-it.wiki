@@ -17,6 +17,7 @@
 * [[Plan de Pruebas de Integración]]
 * [[Informe de Pruebas Unitarias]]
 * [[Diseño de Casos de Pruebas ‐ Caja Negra]]
+* [[Matriz de Trazabilidad y Cobertura de Pruebas]]
 * [[7.Componentes Criticos para Pruebas]]
 
 ## Cierre
