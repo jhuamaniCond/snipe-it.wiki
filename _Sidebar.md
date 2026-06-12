@@ -13,14 +13,14 @@
 
 ## Pruebas
 * [[Plan de Pruebas Unitarias]]
-* [[Plan de Pruebas Unitarias - Módulos...]]
+* [[Plan de Pruebas Unitarias ‐ Módulos Secundarios]]
 * [[Plan de Pruebas de Integración]]
 * [[Informe de Pruebas Unitarias]]
 * [[Diseño de Casos de Pruebas ‐ Caja Negra]]
 * [[Matriz de Trazabilidad y Cobertura de Pruebas]]
-* [[7.Componentes Criticos para Pruebas]]
+* [[Componentes Criticos para Pruebas]]
 
 ## Cierre
-* [[10.Cronograma de Sprints]]
-* [[8.Conclusion Tecnica]]
+* [[Cronograma de Sprints]]
+* [[Conclusion Tecnica]]
 * [[Conclusion Técnica ‐ Sprint 2]]
