@@ -1,13 +1,13 @@
 ## Snipe-IT Wiki
 
 * [[Home]]
-* [[1.Descripción del Proyecto]]
-* [[2.Stack Tecnologico]]
-* [[3.Arquitectura del Sistema]]
-* [[4.Estructura del Repositorio]]
-* [[5.Modulos Principales]]
-* [[6.Arquitectura DevOps]]
-* [[9. Metodología]]
+* [[Descripción del Proyecto]]
+* [[Stack Tecnologico]]
+* [[Arquitectura del Sistema]]
+* [[Estructura del Repositorio]]
+* [[Modulos Principales]]
+* [[Arquitectura DevOps]]
+* [[Metodología]]
 * [[Seguridad y Autenticación en Snipe-IT]]
 * [[Diagnóstico Inicial del Repositorio]]
 
