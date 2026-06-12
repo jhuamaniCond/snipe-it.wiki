@@ -23,4 +23,4 @@
 ## Cierre
 * [[10.Cronograma de Sprints]]
 * [[8.Conclusion Tecnica]]
-* [[Conclusion Técnica - Sprint 2]]
+* [[Conclusion Técnica ‐ Sprint 2]]
