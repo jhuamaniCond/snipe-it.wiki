@@ -325,7 +325,7 @@ Cobertura: CPF-03 (transición directa), CPF-04 (transición inversa), CPF-05 (r
 | **Técnicas** | AVL |
 | **Prioridad** | Media-Alta |
 | **Resultado esperado** | El stock disponible disminuye en la cantidad entregada; el consumible aparece asignado al usuario; se registra la acción *checkout* con la cantidad |
-| **Evidencia** | ⟦PENDIENTE-QA⟧ |
+| **Evidencia** | [RF-06.png](capturas/RF-06.png) — Conforme (QA 2026-06-21) |
 
 #### Subcasos derivados de RF-06 — Análisis de valores límite sobre el stock
 | Subcaso | Borde | Estado inicial | Acción | Resultado esperado |
@@ -358,7 +358,7 @@ Cobertura: CPF-03 (transición directa), CPF-04 (transición inversa), CPF-05 (r
 | **Técnicas** | TD (R1) |
 | **Prioridad** | Alta |
 | **Resultado esperado** | El sistema **impide** la eliminación, informa que la categoría no está vacía y la categoría **no** se elimina |
-| **Evidencia** | ⟦PENDIENTE-QA⟧ |
+| **Evidencia** | [RF-07.png](capturas/RF-07.png) — Conforme (QA 2026-06-21) |
 
 #### CPF-11 — Eliminar categoría vacía
 | Campo | Detalle |
@@ -371,7 +371,7 @@ Cobertura: CPF-03 (transición directa), CPF-04 (transición inversa), CPF-05 (r
 | **Técnicas** | TD (R3) |
 | **Prioridad** | Media |
 | **Resultado esperado** | La categoría se **elimina** (borrado lógico) y se muestra mensaje de éxito |
-| **Evidencia** | ⟦PENDIENTE-QA⟧ |
+| **Evidencia** | [RF-07.png](capturas/RF-07.png) — Conforme (QA 2026-06-21) |
 
 #### Subcaso derivado de RF-07
 | Subcaso | Técnica | Condición | Resultado esperado |
