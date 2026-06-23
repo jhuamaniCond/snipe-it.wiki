@@ -325,16 +325,16 @@ Cobertura: CPF-03 (transición directa), CPF-04 (transición inversa), CPF-05 (r
 | **Técnicas** | AVL |
 | **Prioridad** | Media-Alta |
 | **Resultado esperado** | El stock disponible disminuye en la cantidad entregada; el consumible aparece asignado al usuario; se registra la acción *checkout* con la cantidad |
-| **Evidencia** | [RF-06.png](capturas/RF-06.png) — Conforme (QA 2026-06-21) |
+| **Evidencia** | [CPF-09.1](capturas/CPF-09-1.png) · [CPF-09.2](capturas/CPF-09-2.png) — Conforme (QA 2026-06-21) |
 
 #### Subcasos derivados de RF-06 — Análisis de valores límite sobre el stock
-| Subcaso | Borde | Estado inicial | Acción | Resultado esperado |
-|---------|-------|----------------|--------|--------------------|
-| **CPF-09.1** Descuento nominal | dentro de rango | `qty = 2` | Checkout de 1 unidad | Stock restante = 1 |
-| **CPF-09.2** Último ítem | borde inferior | `qty = 1` | Checkout de 1 unidad | Stock restante = 0 |
-| **CPF-09.3** Sin stock | bajo el borde | `qty = 0` (sin unidades) | Intento de checkout | **Rechazo**: no se permite la asignación |
-| **CPF-09.4** Destino ausente | PE inválida | `qty ≥ 1` | Checkout sin `assigned_to` | **Rechazo** con error de validación |
-| **CPF-09.5** Sin permiso | PE inválida | cualquiera | Usuario sin permiso | Acceso **prohibido** (403) |
+| Subcaso | Borde | Estado inicial | Acción | Resultado esperado | Evidencia |
+|---------|-------|----------------|--------|--------------------|-----------|
+| **CPF-09.1** Descuento nominal | dentro de rango | `qty = 2` | Checkout de 1 unidad | Stock restante = 1 | [CPF-09.1](capturas/CPF-09-1.png) |
+| **CPF-09.2** Último ítem | borde inferior | `qty = 1` | Checkout de 1 unidad | Stock restante = 0 | [CPF-09.2](capturas/CPF-09-2.png) |
+| **CPF-09.3** Sin stock | bajo el borde | `qty = 0` (sin unidades) | Intento de checkout | **Rechazo**: no se permite la asignación | [CPF-09.3](capturas/CPF-09-3.png) |
+| **CPF-09.4** Destino ausente | PE inválida | `qty ≥ 1` | Checkout sin `assigned_to` | **Rechazo** con error de validación | [CPF-09.4](capturas/CPF-09-4.png) |
+| **CPF-09.5** Sin permiso | PE inválida | cualquiera | Usuario sin permiso | Acceso **prohibido** (403) | [CPF-09.5](capturas/CPF-09-5.png) |
 
 ---
 
@@ -358,7 +358,7 @@ Cobertura: CPF-03 (transición directa), CPF-04 (transición inversa), CPF-05 (r
 | **Técnicas** | TD (R1) |
 | **Prioridad** | Alta |
 | **Resultado esperado** | El sistema **impide** la eliminación, informa que la categoría no está vacía y la categoría **no** se elimina |
-| **Evidencia** | [RF-07.png](capturas/RF-07.png) — Conforme (QA 2026-06-21) |
+| **Evidencia** | [CPF-10 (modelos)](capturas/CPF-10.png) · [CPF-10 (activos)](capturas/CPF-10-assets.png) — Conforme (QA 2026-06-21) |
 
 #### CPF-11 — Eliminar categoría vacía
 | Campo | Detalle |
@@ -371,12 +371,12 @@ Cobertura: CPF-03 (transición directa), CPF-04 (transición inversa), CPF-05 (r
 | **Técnicas** | TD (R3) |
 | **Prioridad** | Media |
 | **Resultado esperado** | La categoría se **elimina** (borrado lógico) y se muestra mensaje de éxito |
-| **Evidencia** | [RF-07.png](capturas/RF-07.png) — Conforme (QA 2026-06-21) |
+| **Evidencia** | [CPF-11](capturas/CPF-11.png) — Conforme (QA 2026-06-21) |
 
 #### Subcaso derivado de RF-07
-| Subcaso | Técnica | Condición | Resultado esperado |
-|---------|---------|-----------|--------------------|
-| **CPF-10.1** Eliminación sin permiso | TD (R2) | Categoría vacía o no; usuario sin `deleteCategories` | Acceso **prohibido** (403); no se elimina |
+| Subcaso | Técnica | Condición | Resultado esperado | Evidencia |
+|---------|---------|-----------|--------------------|-----------|
+| **CPF-10.1** Eliminación sin permiso | TD (R2) | Categoría vacía o no; usuario sin `deleteCategories` | Acceso **prohibido** (403); no se elimina | [CPF-10.1](capturas/CPF-10.1.png) |
 
 **Tabla de decisión — Eliminación de categoría (RF-07):**
 

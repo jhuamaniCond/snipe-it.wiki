@@ -140,10 +140,10 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-09 / CPF-09.1/.2 | Stock decrementa al entregar | `ConsumableCheckoutTest::test_consumable_can_be_checked_out` · `test_quantity_stored_in_action_log` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
-| CPF-09.3 | Sin stock → rechazo | `test_consumable_must_be_available_when_checking_out` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
-| CPF-09.4 | Sin `assigned_to` → rechazo | `test_validation_when_checking_out_consumable` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
-| CPF-09.5 | Sin permiso → 403 | `test_checking_out_consumable_requires_correct_permission` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
+| CPF-09 / CPF-09.1/.2 | Stock decrementa al entregar | `ConsumableCheckoutTest::test_consumable_can_be_checked_out` · `test_quantity_stored_in_action_log` | **Conforme** | [CPF-09.1](capturas/CPF-09-1.png) · [CPF-09.2](capturas/CPF-09-2.png) |
+| CPF-09.3 | Sin stock → rechazo | `test_consumable_must_be_available_when_checking_out` | **Conforme** | [CPF-09.3](capturas/CPF-09-3.png) |
+| CPF-09.4 | Sin `assigned_to` → rechazo | `test_validation_when_checking_out_consumable` | **Conforme** | [CPF-09.4](capturas/CPF-09-4.png) |
+| CPF-09.5 | Sin permiso → 403 | `test_checking_out_consumable_requires_correct_permission` | **Conforme** | [CPF-09.5](capturas/CPF-09-5.png) |
 
 - **Estado:** **Conforme** (ejecutado en QA el 2026-06-21; todos los métodos de `ConsumableCheckoutTest` en verde) · **Defectos:** — · **Observaciones:** confirmar que la notificación por correo al usuario se emite (`test_user_sent_notification_upon_checkout`); en QA depende de la configuración de correo (driver `array`/SMTP).
 
@@ -151,10 +151,10 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-10 | Categoría con modelos → no se elimina | `DeleteCategoriesTest::test_cannot_delete_category_that_still_has_associated_models` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
-| CPF-10 (variante activos) | Categoría con activos → no se elimina | `test_cannot_delete_category_that_still_has_associated_assets` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
-| CPF-10.1 | Sin permiso → 403 | `test_permission_needed_to_delete_category` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
-| CPF-11 | Categoría vacía → se elimina | `test_can_delete_category` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
+| CPF-10 | Categoría con modelos → no se elimina | `DeleteCategoriesTest::test_cannot_delete_category_that_still_has_associated_models` | **Conforme** | [CPF-10](capturas/CPF-10.png) |
+| CPF-10 (variante activos) | Categoría con activos → no se elimina | `test_cannot_delete_category_that_still_has_associated_assets` | **Conforme** | [CPF-10 (activos)](capturas/CPF-10-assets.png) |
+| CPF-10.1 | Sin permiso → 403 | `test_permission_needed_to_delete_category` | **Conforme** | [CPF-10.1](capturas/CPF-10.1.png) |
+| CPF-11 | Categoría vacía → se elimina | `test_can_delete_category` | **Conforme** | [CPF-11](capturas/CPF-11.png) |
 
 - **Estado:** **Conforme** (ejecutado en QA el 2026-06-21; todos los métodos de `DeleteCategoriesTest` en verde) · **Defectos:** — · **Observaciones:** la eliminación es **borrado lógico** (*soft delete*); en QA verificar que la categoría desaparece del listado activo pero conserva su registro.
 
@@ -224,8 +224,8 @@ Los defectos se registran en **GitHub Issues** con etiqueta `bug` y se enlazan e
 | RF-03 | CPF-04 | .1 .2 .3 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-04 | CPF-06 | .1 … .5 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-05 | CPF-07, CPF-08 | .1 / .1 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
-| RF-06 | CPF-09 | .1 … .5 | [RF-06.png](capturas/RF-06.png) | **Conforme** |
-| RF-07 | CPF-10, CPF-11 | .1 | [RF-07.png](capturas/RF-07.png) | **Conforme** |
+| RF-06 | CPF-09 | .1 … .5 | [.1](capturas/CPF-09-1.png) · [.2](capturas/CPF-09-2.png) · [.3](capturas/CPF-09-3.png) · [.4](capturas/CPF-09-4.png) · [.5](capturas/CPF-09-5.png) | **Conforme** |
+| RF-07 | CPF-10, CPF-11 | .1 | [CPF-10](capturas/CPF-10.png) · [CPF-10 (activos)](capturas/CPF-10-assets.png) · [CPF-10.1](capturas/CPF-10.1.png) · [CPF-11](capturas/CPF-11.png) | **Conforme** |
 | RF-08 | CPF-05 | .1 .2 .3 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-09 | CPF-12 | .1 … .4 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-10 | CPF-13 | .1 … .5 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
