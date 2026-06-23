@@ -73,17 +73,36 @@ Este informe distingue de forma estricta tres tipos de información:
 
 ### RF-02 — Asignar un activo a un destino (checkout)
 
-| Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
-|------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-03 | Activo asignado a usuario; historial actualizado | `AssetCheckoutTest::test_asset_can_be_checked_out` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-03.1/.2 | Checkout a activo / ubicación | `AssetCheckoutTest` (data provider de destinos) | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-03.3 | Activo no disponible → rechazo | `test_asset_not_available_for_checkout_cannot_be_checked_out` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-03.4 | Activo a sí mismo → rechazo | `test_asset_cannot_be_checked_out_to_itself` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-03.5 | Datos obligatorios ausentes → errores | `test_validation_when_checking_out_asset` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-03.6 | Sin permiso → 403 | `test_checking_out_asset_requires_correct_permission` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-03.7 | Checkout cruzado (FMCS) → rechazo | `test_cannot_checkout_across_companies_when_full_company_support_enabled` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| Caso | Resultado esperado (resumen) | Veredicto manual | Evidencia |
+|------|------------------------------|------------------|-----------|
+| CPF-03 | Activo asignado a usuario; historial actualizado | **Conforme** | [CPF-03-0](#cpf-03-0) |
+| CPF-03.1/.2 | Checkout a activo / ubicación | **Conforme** | [CPF-03-1](#cpf-03-1); [CPF-03-2](#cpf-03-2)  |
+| CPF-03.3 | Activo no disponible → rechazo | **Conforme** | [CPF-03-3](#cpf-03-3) |
+| CPF-03.4 | Activo a sí mismo → rechazo | **Conforme** | [CPF-03-4](#cpf-03-4) |
+| CPF-03.5 | Datos obligatorios ausentes → errores | **Conforme** | [CPF-03-5](#cpf-03-5) |
+| CPF-03.6 | Sin permiso → 403 | **Conforme** | [CPF-03-6](#cpf-03-6) |
+| CPF-03.7 | Checkout cruzado (FMCS) → rechazo | **Conforme** | [CPF-03-7-0](#cpf-03-7-0); [CPF-03-7-0](#cpf-03-7-1) |
 
 - **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** el subcaso FMCS exige activar `full_multiple_companies_support` en la instancia de QA antes de ejecutarlo.
+
+### CPF-03-0
+![CPF-03-0](capturas/CPF-03-0.png)
+### CPF-03-1
+![CPF-03-1](capturas/CPF-03-1.png)
+### CPF-03-2
+![CPF-03-2](capturas/CPF-03-2.png)
+### CPF-03-3
+![CPF-03-3](capturas/CPF-03-3.png)
+### CPF-03-4
+![CPF-03-4](capturas/CPF-03-4.png)
+### CPF-03-5
+![CPF-03-5](capturas/CPF-03-5.png)
+### CPF-03-6
+![CPF-03-6](capturas/CPF-03-6.png)
+### CPF-03-7-0
+![CPF-03-7](capturas/CPF-03-7-0.png)
+### CPF-03-7-1
+![CPF-03-7](capturas/CPF-03-7-1.png)
 
 ### RF-03 — Devolver un activo asignado (checkin)
 
@@ -201,7 +220,7 @@ Los defectos se registran en **GitHub Issues** con etiqueta `bug` y se enlazan e
 | Requisito | Casos principales | Subcasos | Evidencia funcional (QA) | Resultado |
 |-----------|-------------------|----------|--------------------------|-----------|
 | RF-01 | CPF-01, CPF-02 | .1 .2 .3 / .1 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
-| RF-02 | CPF-03 | .1 … .7 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
+| RF-02 | CPF-03 | .1 … .7 | [CPF-03-0](#cpf-03-0) | **Conforme**|
 | RF-03 | CPF-04 | .1 .2 .3 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-04 | CPF-06 | .1 … .5 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-05 | CPF-07, CPF-08 | .1 / .1 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
