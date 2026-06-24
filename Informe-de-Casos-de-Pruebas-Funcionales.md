@@ -197,25 +197,52 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-12 | Login válido → autenticado, evento registrado | `LoginTest::test_logs_successful_login` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-12.1 | Credenciales inválidas → rechazo + intento registrado | `LoginTest::test_logs_failed_login_attempt` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-12.2 | Exceso de intentos → bloqueo (throttling) | `LoginTest::test_login_throttle_config_is_respected` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-12.3 / .4 | Logout / acceso sin sesión → redirección a login | (middleware `auth`) | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-12 | Login válido → autenticado, evento registrado | `LoginTest::test_logs_successful_login` | **Conforme** | [CPF-12](#cpf-12) |
+| CPF-12.1 | Credenciales inválidas → rechazo + intento registrado | `LoginTest::test_logs_failed_login_attempt` | **Conforme** | [CPF-12-1](#cpf-12-1) |
+| CPF-12.2 | Exceso de intentos → bloqueo (throttling) | `LoginTest::test_login_throttle_config_is_respected` *(Ver Nota)* | **No conforme** | [INC-RF09-001](#inc-rf09-001) |
+| CPF-12.3 / .4 | Logout / acceso sin sesión → redirección a login | (middleware `auth`) | **Conforme** | [CPF-12-3](#cpf-12-3) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** el throttling en QA depende de `LOGIN_MAX_ATTEMPTS`/`LOGIN_LOCKOUT_DURATION`; usar valores bajos para poder observar el bloqueo en una sesión manual razonable.
+- **Estado:** **No conforme** (ejecutado en QA local) · **Defectos:** [INC-RF09-001](#inc-rf09-001) · **Observaciones:** El middleware `auth` y logout responden de forma segura. Sin embargo, el caso **CPF-12.2** recibe un veredicto de **No conforme**: tras superar más de 15 intentos erróneos manuales consecutivos, no se disparó el bloqueo. Al auditar la referencia automatizada, se corroboró que el desarrollador la suprimió mediante `$this->markTestIncomplete()`, citando inestabilidad (*flakiness*) en el Rate Limiter.
+
+### CPF-12
+![CPF-12](capturas/CPF-12.png)
+
+### CPF-12-1
+![CPF-12-1](capturas/CPF-12.1.png)
+
+### CPF-12-3
+![CPF-12-3](capturas/CPF-12.3.png)
 
 ### RF-10 — Registrar y editar un usuario
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-13 | Usuario creado con datos válidos | `Users/Ui/CreateUserTest::test_can_create_user` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.1 | `first_name` vacío → rechazo | Regla `first_name: required\|min:1` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.2 | Contraseña sin confirmar → rechazo | Regla `password: …\|confirmed` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.3 | Sin permiso → 403 | `test_permission_required_to_create_user` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.4 | Edición de usuario → cambios guardados | `Users/Ui/UpdateUserTest` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.5 | No-admin no escala a superusuario | `test_non_admin_cannot_grant_admin_or_superuser_permissions_when_creating_user_via_ui` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-13 | Usuario creado con datos válidos | `Users/Ui/CreateUserTest::test_can_create_user` | **Conforme** | [CPF-13](#cpf-13) |
+| CPF-13.1 | `first_name` vacío → rechazo | Regla `first_name: required\|min:1` | **Conforme** | [CPF-13-1](#cpf-13-1) |
+| CPF-13.2 | Contraseña sin confirmar → rechazo | Regla `password: …\|confirmed` | **Conforme** | [CPF-13-2](#cpf-13-2) |
+| CPF-13.3 | Sin permiso → 403 | `test_permission_required_to_create_user` | **Conforme** | [CPF-13-3](#cpf-13-3) |
+| CPF-13.4 | Edición de usuario → cambios guardados | `Users/Ui/UpdateUserTest` | **Conforme** | [CPF-13-4](#cpf-13-4) |
+| CPF-13.5 | No-admin no escala a superusuario | `...cannot_grant_admin_or_superuser...` | **Conforme** | [CPF-13-5](#cpf-13-5) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** la complejidad de contraseña depende de los ajustes de seguridad (`Setting::passwordComplexityRulesSaving`); fijar una política conocida en QA antes de ejecutar CPF-13.2.
+- **Estado:** **Conforme** (ejecutado en QA local; todos los escenarios manuales verificados) · **Defectos:** — · **Observaciones:** Se fabricaron perfiles de prueba con roles granulares para someter a estrés las fronteras de exclusión y escalada (CPF-13.3 y 13.5). Se demostró empíricamente que el middleware `can:create` y los mutadores de sanitización de roles responden con eficacia ante intentos de inyección de URL o manipulación.
+
+### CPF-13
+![CPF-13](capturas/CPF-13.png)
+
+### CPF-13-1
+![CPF-13-1](capturas/CPF-13.1.png)
+
+### CPF-13-2
+![CPF-13-2](capturas/CPF-13.2.png)
+
+### CPF-13-3
+![CPF-13-3](capturas/CPF-13.3.png)
+
+### CPF-13-4
+![CPF-13-4](capturas/CPF-13.4.png)
+
+### CPF-13-5
+![CPF-13-5](capturas/CPF-13.5.png)
 
 ### RF-11 — Asignar y devolver un accesorio (checkout / checkin)
 
