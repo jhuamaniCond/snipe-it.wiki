@@ -180,9 +180,18 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-05 / CPF-05.1/.2/.3 | Estado no desplegable → no elegible | **Sin prueba de UI directa**; regla `availableForCheckout()` (deployable=1, archived=0) | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-05 / CPF-05.1/.2/.3 | Estado no desplegable → no elegible | **Sin prueba de UI directa**; regla `availableForCheckout()` (deployable=1, archived=0) | **Conforme** | [CPF-05-1](#cpf-05-1); [CPF-05-2](#cpf-05-2); [CPF-05-3](#cpf-05-3) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** no existe prueba automatizada que bloquee el POST de checkout para un estado *archived/undeployable*; la verificación es **manual** y se apoya en la regla `availableForCheckout()`. Diseñar las tres variantes (*pending*, *archived*, *undeployable*) con estados creados explícitamente.
+- **Estado:** **Conforme** (ejecutado manualmente en el entorno de QA el 2026-06-23) · **Defectos:** — · **Observaciones:** Se validó de forma manual la ausencia de la funcionalidad de Checkout en la interfaz de usuario para los metatestados *pending*, *archived* y *undeployable* mediante la creación explícita de estados personalizados. El sistema oculta los botones de asignación y restringe la acción en estricto cumplimiento de la regla analítica `availableForCheckout()`.
+
+### CPF-05-1
+![CPF-05-1](capturas/CPF-05.1.png)
+
+### CPF-05-2
+![CPF-05-2](capturas/CPF-05.2.png)
+
+### CPF-05-3
+![CPF-05-3](capturas/CPF-05.2.png)
 
 ### RF-09 — Autenticar a un usuario (login / logout)
 
