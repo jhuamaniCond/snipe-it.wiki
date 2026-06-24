@@ -98,7 +98,7 @@ La cobertura real se obtiene del workflow **`tests-unit-coverage.yml`**, que gen
 
 ## 6. Conclusión del estado
 
-El proyecto presenta una **base de pruebas robusta y verificable** (279 unitarias + 1624 de integración) y un **pipeline de CI/CD operativo con cobertura automatizada**. El trabajo pendiente del Hito 2 es: (1) cerrar las brechas unitarias prioritarias (AssetModel, Consumable, License, Statuslabel); (2) ejecutar el workflow de cobertura y transcribir los valores reales a los campos `⟦PENDIENTE-CI⟧`; (3) ejecutar las pruebas funcionales manuales en QA.
+El proyecto presenta una **base de pruebas robusta y verificable** (279 unitarias + 1624 de integración) y un **pipeline de CI/CD operativo con cobertura automatizada**. Las **pruebas funcionales manuales en QA ya se ejecutaron** (sesiones del 2026-06-21 al 2026-06-24): 60 casos Conforme, 1 No conforme (CPF-12.2 → INC-RF09-001) y 0 Bloqueado, según el [Informe de Casos de Pruebas Funcionales](Informe-de-Casos-de-Pruebas-Funcionales). El trabajo pendiente del Hito 2 se reduce a: (1) cerrar las brechas unitarias prioritarias (AssetModel, Consumable, License, Statuslabel); (2) ejecutar el workflow de cobertura y transcribir los valores reales a los campos `⟦PENDIENTE-CI⟧`.
 
 ---
 
