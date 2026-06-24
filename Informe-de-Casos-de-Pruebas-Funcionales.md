@@ -63,13 +63,31 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-01 | Activo creado con tag único | `StoreAssetsTest` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-01.1 | Serial requerido y provisto → creado | `StoreAssetsTest::test_asset_can_be_stored_with_serial_required_and_serial_provided` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-01.2 | Serial requerido y ausente → rechazo (`serials.1`) | `StoreAssetsTest::test_asset_cannot_be_stored_if_serial_required_and_missing` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-01.3 | Sin permiso → 403 | `StoreAssetsTest::test_permission_required_to_store_asset` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-02 / CPF-02.1 | Tag duplicado/vacío → rechazo | Regla `unique_undeleted` / `required\|min:1` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-01 | Activo creado con tag único | `StoreAssetsTest` | **Conforme** | [CPF-01](#cpf-01) |
+| CPF-01.1 | Serial requerido y provisto → creado | `StoreAssetsTest::test_asset_can_be_stored_with_serial_required_and_serial_provided` | **Conforme** | [CPF-01-1](#cpf-01-1) |
+| CPF-01.2 | Serial requerido y ausente → rechazo (`serials.1`) | `StoreAssetsTest::test_asset_cannot_be_stored_if_serial_required_and_missing` | **Conforme** | [CPF-01-2](#cpf-01-2) |
+| CPF-01.3 | Sin permiso → 403 | `StoreAssetsTest::test_permission_required_to_store_asset` | **Conforme** | [CPF-01-3](#cpf-01-3) |
+| CPF-02 / CPF-02.1 | Tag duplicado/vacío → rechazo | Regla `unique_undeleted` / `required\|min:1` | **Conforme** | [CPF-02-duplicado](#cpf-02-duplicado); [CPF-02-vacio](#cpf-02-vacio) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** la regla de unicidad aplica a activos **no eliminados** (`unique_undeleted`); validar que un tag de un activo borrado lógicamente pueda reutilizarse es una verificación adicional recomendada.
+- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-23; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Se comprobó que la regla de unicidad del Asset Tag actúa de forma lógica frente a eliminaciones (*soft delete*); al borrar un activo, su tag se libera para nuevos registros vivos (`unique_undeleted`). Asimismo, se verificó manualmente que para forzar los errores de campo vacío, el parámetro de auto-incremento global en la configuración de Snipe-IT debe estar apagado.
+
+### CPF-01
+![CPF-01](capturas/CPF-01.png)
+
+### CPF-01-1
+![CPF-01-1](capturas/CPF-01.1.png)
+
+### CPF-01-2
+![CPF-01-2](capturas/CPF-01.2.png)
+
+### CPF-01-3
+![CPF-01-3](capturas/CPF-01.3.png)
+
+### CPF-02-duplicado
+![CPF-02-duplicado](capturas/CPF-02.png)
+
+### CPF-02-vacio
+![CPF-02-vacio](capturas/CPF-02.1.png)
 
 ### RF-02 — Asignar un activo a un destino (checkout)
 
@@ -140,10 +158,10 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-09 / CPF-09.1/.2 | Stock decrementa al entregar | `ConsumableCheckoutTest::test_consumable_can_be_checked_out` · `test_quantity_stored_in_action_log` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
-| CPF-09.3 | Sin stock → rechazo | `test_consumable_must_be_available_when_checking_out` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
-| CPF-09.4 | Sin `assigned_to` → rechazo | `test_validation_when_checking_out_consumable` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
-| CPF-09.5 | Sin permiso → 403 | `test_checking_out_consumable_requires_correct_permission` | **Conforme** | [RF-06.png](capturas/RF-06.png) |
+| CPF-09 / CPF-09.1/.2 | Stock decrementa al entregar | `ConsumableCheckoutTest::test_consumable_can_be_checked_out` · `test_quantity_stored_in_action_log` | **Conforme** | [CPF-09.1](capturas/CPF-09-1.png) · [CPF-09.2](capturas/CPF-09-2.png) |
+| CPF-09.3 | Sin stock → rechazo | `test_consumable_must_be_available_when_checking_out` | **Conforme** | [CPF-09.3](capturas/CPF-09-3.png) |
+| CPF-09.4 | Sin `assigned_to` → rechazo | `test_validation_when_checking_out_consumable` | **Conforme** | [CPF-09.4](capturas/CPF-09-4.png) |
+| CPF-09.5 | Sin permiso → 403 | `test_checking_out_consumable_requires_correct_permission` | **Conforme** | [CPF-09.5](capturas/CPF-09-5.png) |
 
 - **Estado:** **Conforme** (ejecutado en QA el 2026-06-21; todos los métodos de `ConsumableCheckoutTest` en verde) · **Defectos:** — · **Observaciones:** confirmar que la notificación por correo al usuario se emite (`test_user_sent_notification_upon_checkout`); en QA depende de la configuración de correo (driver `array`/SMTP).
 
@@ -151,10 +169,10 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-10 | Categoría con modelos → no se elimina | `DeleteCategoriesTest::test_cannot_delete_category_that_still_has_associated_models` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
-| CPF-10 (variante activos) | Categoría con activos → no se elimina | `test_cannot_delete_category_that_still_has_associated_assets` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
-| CPF-10.1 | Sin permiso → 403 | `test_permission_needed_to_delete_category` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
-| CPF-11 | Categoría vacía → se elimina | `test_can_delete_category` | **Conforme** | [RF-07.png](capturas/RF-07.png) |
+| CPF-10 | Categoría con modelos → no se elimina | `DeleteCategoriesTest::test_cannot_delete_category_that_still_has_associated_models` | **Conforme** | [CPF-10](capturas/CPF-10.png) |
+| CPF-10 (variante activos) | Categoría con activos → no se elimina | `test_cannot_delete_category_that_still_has_associated_assets` | **Conforme** | [CPF-10 (activos)](capturas/CPF-10-assets.png) |
+| CPF-10.1 | Sin permiso → 403 | `test_permission_needed_to_delete_category` | **Conforme** | [CPF-10.1](capturas/CPF-10.1.png) |
+| CPF-11 | Categoría vacía → se elimina | `test_can_delete_category` | **Conforme** | [CPF-11](capturas/CPF-11.png) |
 
 - **Estado:** **Conforme** (ejecutado en QA el 2026-06-21; todos los métodos de `DeleteCategoriesTest` en verde) · **Defectos:** — · **Observaciones:** la eliminación es **borrado lógico** (*soft delete*); en QA verificar que la categoría desaparece del listado activo pero conserva su registro.
 
@@ -162,33 +180,69 @@ Este informe distingue de forma estricta tres tipos de información:
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-05 / CPF-05.1/.2/.3 | Estado no desplegable → no elegible | **Sin prueba de UI directa**; regla `availableForCheckout()` (deployable=1, archived=0) | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-05 / CPF-05.1/.2/.3 | Estado no desplegable → no elegible | **Sin prueba de UI directa**; regla `availableForCheckout()` (deployable=1, archived=0) | **Conforme** | [CPF-05-1](#cpf-05-1); [CPF-05-2](#cpf-05-2); [CPF-05-3](#cpf-05-3) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** no existe prueba automatizada que bloquee el POST de checkout para un estado *archived/undeployable*; la verificación es **manual** y se apoya en la regla `availableForCheckout()`. Diseñar las tres variantes (*pending*, *archived*, *undeployable*) con estados creados explícitamente.
+- **Estado:** **Conforme** (ejecutado manualmente en el entorno de QA el 2026-06-23) · **Defectos:** — · **Observaciones:** Se validó de forma manual la ausencia de la funcionalidad de Checkout en la interfaz de usuario para los metatestados *pending*, *archived* y *undeployable* mediante la creación explícita de estados personalizados. El sistema oculta los botones de asignación y restringe la acción en estricto cumplimiento de la regla analítica `availableForCheckout()`.
+
+### CPF-05-1
+![CPF-05-1](capturas/CPF-05.1.png)
+
+### CPF-05-2
+![CPF-05-2](capturas/CPF-05.2.png)
+
+### CPF-05-3
+![CPF-05-3](capturas/CPF-05.2.png)
 
 ### RF-09 — Autenticar a un usuario (login / logout)
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-12 | Login válido → autenticado, evento registrado | `LoginTest::test_logs_successful_login` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-12.1 | Credenciales inválidas → rechazo + intento registrado | `LoginTest::test_logs_failed_login_attempt` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-12.2 | Exceso de intentos → bloqueo (throttling) | `LoginTest::test_login_throttle_config_is_respected` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-12.3 / .4 | Logout / acceso sin sesión → redirección a login | (middleware `auth`) | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-12 | Login válido → autenticado, evento registrado | `LoginTest::test_logs_successful_login` | **Conforme** | [CPF-12](#cpf-12) |
+| CPF-12.1 | Credenciales inválidas → rechazo + intento registrado | `LoginTest::test_logs_failed_login_attempt` | **Conforme** | [CPF-12-1](#cpf-12-1) |
+| CPF-12.2 | Exceso de intentos → bloqueo (throttling) | `LoginTest::test_login_throttle_config_is_respected` *(Ver Nota)* | **No conforme** | [INC-RF09-001](#inc-rf09-001) |
+| CPF-12.3 / .4 | Logout / acceso sin sesión → redirección a login | (middleware `auth`) | **Conforme** | [CPF-12-3](#cpf-12-3) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** el throttling en QA depende de `LOGIN_MAX_ATTEMPTS`/`LOGIN_LOCKOUT_DURATION`; usar valores bajos para poder observar el bloqueo en una sesión manual razonable.
+- **Estado:** **No conforme** (ejecutado en QA local) · **Defectos:** [INC-RF09-001](#inc-rf09-001) · **Observaciones:** El middleware `auth` y logout responden de forma segura. Sin embargo, el caso **CPF-12.2** recibe un veredicto de **No conforme**: tras superar más de 15 intentos erróneos manuales consecutivos, no se disparó el bloqueo. Al auditar la referencia automatizada, se corroboró que el desarrollador la suprimió mediante `$this->markTestIncomplete()`, citando inestabilidad (*flakiness*) en el Rate Limiter.
+
+### CPF-12
+![CPF-12](capturas/CPF-12.png)
+
+### CPF-12-1
+![CPF-12-1](capturas/CPF-12.1.png)
+
+### CPF-12-3
+![CPF-12-3](capturas/CPF-12.3.png)
 
 ### RF-10 — Registrar y editar un usuario
 
 | Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
 |------|------------------------------|--------------------------------------|------------------|-----------|
-| CPF-13 | Usuario creado con datos válidos | `Users/Ui/CreateUserTest::test_can_create_user` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.1 | `first_name` vacío → rechazo | Regla `first_name: required\|min:1` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.2 | Contraseña sin confirmar → rechazo | Regla `password: …\|confirmed` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.3 | Sin permiso → 403 | `test_permission_required_to_create_user` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.4 | Edición de usuario → cambios guardados | `Users/Ui/UpdateUserTest` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
-| CPF-13.5 | No-admin no escala a superusuario | `test_non_admin_cannot_grant_admin_or_superuser_permissions_when_creating_user_via_ui` | `⟦PENDIENTE-QA⟧` | `⟦captura⟧` |
+| CPF-13 | Usuario creado con datos válidos | `Users/Ui/CreateUserTest::test_can_create_user` | **Conforme** | [CPF-13](#cpf-13) |
+| CPF-13.1 | `first_name` vacío → rechazo | Regla `first_name: required\|min:1` | **Conforme** | [CPF-13-1](#cpf-13-1) |
+| CPF-13.2 | Contraseña sin confirmar → rechazo | Regla `password: …\|confirmed` | **Conforme** | [CPF-13-2](#cpf-13-2) |
+| CPF-13.3 | Sin permiso → 403 | `test_permission_required_to_create_user` | **Conforme** | [CPF-13-3](#cpf-13-3) |
+| CPF-13.4 | Edición de usuario → cambios guardados | `Users/Ui/UpdateUserTest` | **Conforme** | [CPF-13-4](#cpf-13-4) |
+| CPF-13.5 | No-admin no escala a superusuario | `...cannot_grant_admin_or_superuser...` | **Conforme** | [CPF-13-5](#cpf-13-5) |
 
-- **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** la complejidad de contraseña depende de los ajustes de seguridad (`Setting::passwordComplexityRulesSaving`); fijar una política conocida en QA antes de ejecutar CPF-13.2.
+- **Estado:** **Conforme** (ejecutado en QA local; todos los escenarios manuales verificados) · **Defectos:** — · **Observaciones:** Se fabricaron perfiles de prueba con roles granulares para someter a estrés las fronteras de exclusión y escalada (CPF-13.3 y 13.5). Se demostró empíricamente que el middleware `can:create` y los mutadores de sanitización de roles responden con eficacia ante intentos de inyección de URL o manipulación.
+
+### CPF-13
+![CPF-13](capturas/CPF-13.png)
+
+### CPF-13-1
+![CPF-13-1](capturas/CPF-13.1.png)
+
+### CPF-13-2
+![CPF-13-2](capturas/CPF-13.2.png)
+
+### CPF-13-3
+![CPF-13-3](capturas/CPF-13.3.png)
+
+### CPF-13-4
+![CPF-13-4](capturas/CPF-13.4.png)
+
+### CPF-13-5
+![CPF-13-5](capturas/CPF-13.5.png)
 
 ### RF-11 — Asignar y devolver un accesorio (checkout / checkin)
 
@@ -224,8 +278,8 @@ Los defectos se registran en **GitHub Issues** con etiqueta `bug` y se enlazan e
 | RF-03 | CPF-04 | .1 .2 .3 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-04 | CPF-06 | .1 … .5 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-05 | CPF-07, CPF-08 | .1 / .1 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
-| RF-06 | CPF-09 | .1 … .5 | [RF-06.png](capturas/RF-06.png) | **Conforme** |
-| RF-07 | CPF-10, CPF-11 | .1 | [RF-07.png](capturas/RF-07.png) | **Conforme** |
+| RF-06 | CPF-09 | .1 … .5 | [.1](capturas/CPF-09-1.png) · [.2](capturas/CPF-09-2.png) · [.3](capturas/CPF-09-3.png) · [.4](capturas/CPF-09-4.png) · [.5](capturas/CPF-09-5.png) | **Conforme** |
+| RF-07 | CPF-10, CPF-11 | .1 | [CPF-10](capturas/CPF-10.png) · [CPF-10 (activos)](capturas/CPF-10-assets.png) · [CPF-10.1](capturas/CPF-10.1.png) · [CPF-11](capturas/CPF-11.png) | **Conforme** |
 | RF-08 | CPF-05 | .1 .2 .3 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-09 | CPF-12 | .1 … .4 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
 | RF-10 | CPF-13 | .1 … .5 | `⟦captura⟧` | `⟦PENDIENTE-QA⟧` |
