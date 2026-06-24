@@ -71,6 +71,36 @@ Este informe distingue de forma estricta tres tipos de información:
 
 - **Estado:** `⟦PENDIENTE-QA⟧` · **Defectos:** — · **Observaciones:** la regla de unicidad aplica a activos **no eliminados** (`unique_undeleted`); validar que un tag de un activo borrado lógicamente pueda reutilizarse es una verificación adicional recomendada.
 
+### RF-01 — Registrar un activo con asset tag único
+
+| Caso | Resultado esperado (resumen) | Cobertura automatizada de referencia | Veredicto manual | Evidencia |
+|------|------------------------------|--------------------------------------|------------------|-----------|
+| CPF-01 | Activo creado con tag único | `StoreAssetsTest` | **Conforme** | [CPF-01](#cpf-01) |
+| CPF-01.1 | Serial requerido y provisto → creado | `StoreAssetsTest::test_asset_can_be_stored_with_serial_required_and_serial_provided` | **Conforme** | [CPF-01-1](#cpf-01-1) |
+| CPF-01.2 | Serial requerido y ausente → rechazo (`serials.1`) | `StoreAssetsTest::test_asset_cannot_be_stored_if_serial_required_and_missing` | **Conforme** | [CPF-01-2](#cpf-01-2) |
+| CPF-01.3 | Sin permiso → 403 | `StoreAssetsTest::test_permission_required_to_store_asset` | **Conforme** | [CPF-01-3](#cpf-01-3) |
+| CPF-02 / CPF-02.1 | Tag duplicado/vacío → rechazo | Regla `unique_undeleted` / `required\|min:1` | **Conforme** | [CPF-02-duplicado](#cpf-02-duplicado); [CPF-02-vacio](#cpf-02-vacio) |
+
+- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-23; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Se comprobó que la regla de unicidad del Asset Tag actúa de forma lógica frente a eliminaciones (*soft delete*); al borrar un activo, su tag se libera para nuevos registros vivos (`unique_undeleted`). Asimismo, se verificó manualmente que para forzar los errores de campo vacío, el parámetro de auto-incremento global en la configuración de Snipe-IT debe estar apagado.
+
+### CPF-01
+![CPF-01](capturas/CPF-01.png)
+
+### CPF-01-1
+![CPF-01-1](capturas/CPF-01.1.png)
+
+### CPF-01-2
+![CPF-01-2](capturas/CPF-01.2.png)
+
+### CPF-01-3
+![CPF-01-3](capturas/CPF-01.3.png)
+
+### CPF-02-duplicado
+![CPF-02-duplicado](capturas/CPF-02.png)
+
+### CPF-02-vacio
+![CPF-02-vacio](capturas/CPF-02.2.png)
+
 ### RF-02 — Asignar un activo a un destino (checkout)
 
 | Caso | Resultado esperado (resumen) | Veredicto manual | Evidencia |
