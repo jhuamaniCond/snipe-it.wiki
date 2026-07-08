@@ -5,12 +5,21 @@
 | Campo | Detalle |
 |-------|---------|
 | **Documento** | Informe de Pruebas de Integración — Snipe-IT |
+<<<<<<< HEAD
 | **Versión** | 1.2 |
 | **Hito / Sprint** | Hito 3 (ejecución) — **cerrado** |
 | **Nivel de prueba** | Integración (componentes e interfaces) — alcance *Small* |
 | **Herramienta** | PHPUnit (suite `Feature`) — rol de Supertest en el stack PHP/Laravel |
 | **Entorno** | Runner Docker (`docker-compose.test.yml`): SQLite `:memory:` y MariaDB 11.4.7 |
 | **Fecha de ejecución** | 2026-07-04 (suite heredada) · 2026-07-05 (FI-01/FI-02) · 2026-07-08 (FI-03, CPF-08, INT-07/11/12/13) |
+=======
+| **Versión** | 1.1 |
+| **Hito / Sprint** | Hito 3 (ejecución) |
+| **Nivel de prueba** | Integración (componentes e interfaces) — alcance *Small* |
+| **Herramienta** | PHPUnit (suite `Feature`) — rol de Supertest en el stack PHP/Laravel |
+| **Entorno** | Runner Docker (`docker-compose.test.yml`): SQLite `:memory:` y MariaDB 11.4.7 |
+| **Fecha de ejecución** | 2026-07-04 (suite heredada) · 2026-07-05 (FI-01/FI-02) |
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 | **Estándar** | ISO/IEC/IEEE 29119-3 (Test Completion Report) |
 
 ---
@@ -26,8 +35,11 @@ Se ejecutó la **suite de integración** de Snipe-IT (`tests/Feature`, nivel int
 
 **Actualización v1.1 (2026-07-05):** se implementaron y ejecutaron los casos de **inyección de fallas de interfaz FI-01 y FI-02** (aporte propio, `tests/Feature/Integracion/AssetCheckoutInterfaceTest.php`, 4 métodos). **FI-02 reveló un defecto real del sistema (INC-02):** Snipe-IT aceptaba un checkout con fecha esperada de devolución anterior a la fecha de entrega. Se corrigió con una regla de validación y se verificó con una regresión de 140 tests sin fallos (§7).
 
+<<<<<<< HEAD
 **Cierre v1.2 (2026-07-08): pruebas de integración COMPLETADAS.** Se implementó y ejecutó el resto del aporte propio en `tests/Feature/Integracion/`: **FI-03** (resiliencia/doble checkout), **CPF-08** (agotamiento de asientos de licencia), **INT-07** (FMCS cross-company), **INT-11** (CustomFields ↔ Asset), **INT-12** (Depreciación) e **INT-13** (StatusLabel ↔ disponibilidad). La carpeta suma **24 casos**: **24/24 PASS en SQLite** y **19 PASS + 5 incomplete en MariaDB** (los 5 de campos personalizados se omiten por diseño en MySQL, como en la suite original). El plan de integración queda **cubierto al 100 %**.
 
+=======
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 ---
 
 ## 2. Base de la prueba
@@ -45,6 +57,7 @@ Se ejecutó la **suite de integración** de Snipe-IT (`tests/Feature`, nivel int
 | INT-01…INT-10 | Flujos de integración heredados (checkout/checkin de activos, licencias, accesorios, consumibles, componentes; aceptación; FMCS; autorización; contrato API; requestable) | ✅ Ejecutados en la corrida completa |
 | INT-04 (aporte) | Asiento de licencia asignado en checkout — test del grupo | ✅ Ejecutado y **corregido** |
 | FI-01/FI-02 (aporte) | Inyección de fallas de interfaz sintáctica y semántica — `Integracion/AssetCheckoutInterfaceTest.php` | ✅ **Ejecutados** (2026-07-05) — FI-02 detectó el defecto **INC-02**, corregido y verificado |
+<<<<<<< HEAD
 | FI-03 (aporte) | Inyección de falla de resiliencia/estado (doble checkout sobre activo ya asignado) — `Integracion/AssetCheckoutInterfaceTest.php` | ✅ **Ejecutado** (2026-07-08) — rechazo con `error`, sin doble asignación; verde en SQLite y MariaDB |
 | INT-11 (aporte) | CustomFields ↔ Asset (validación dinámica) — `Integracion/CustomFieldAssetTest.php` (merge #42) | ✅ **Ejecutado** — 5 casos verdes en SQLite; en MariaDB se **omiten por diseño** (`markIncompleteIfMySQL`, convención de la propia suite de Snipe-IT: los campos personalizados alteran la tabla y no operan con MySQL+RefreshDatabase). No es defecto |
 | INT-12 (aporte) | Depreciación ↔ AssetModel ↔ Asset (valor depreciado lineal) — `Integracion/DepreciacionIntegracionTest.php` | ✅ **Ejecutado** (2026-07-08) — 3 casos verdes en SQLite y MariaDB |
@@ -53,6 +66,10 @@ Se ejecutó la **suite de integración** de Snipe-IT (`tests/Feature`, nivel int
 | INT-07 (aporte) | FMCS: checkout cruzado entre empresas — `Integracion/FmcsCrossCompanyTest.php` | ✅ **Ejecutado** (2026-07-08) — bloquea entre empresas distintas y permite dentro de la misma; verde en SQLite y MariaDB |
 
 > **Corrida oficial de la carpeta `tests/Feature/Integracion` en MariaDB (2026-07-08):** **19 passed, 5 incomplete** (los 5 incompletos = CustomFields, omitidos por diseño en MySQL). En SQLite pasan los 24 casos. Aporte propio del grupo: FI-01/02/03, INT-07, INT-11, INT-12, INT-13, CPF-08.
+=======
+| FI-03 | Inyección de falla de resiliencia/estado (doble checkout) | 🕗 Diseñado en Plan §4.1 — pendiente de implementación |
+| INT-11/12/13 | Refuerzos (CustomFields, Depreciación, StatusLabels) | 🕗 Diseñados en Plan §2.4 — **pendientes de implementación** |
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 
 ---
 
@@ -109,6 +126,7 @@ El laboratorio del docente usa **Supertest/Postman (Node)**, pero permite elegir
 | CP-FI-02 | `Integracion/AssetCheckoutInterfaceTest.php` | `POST hardware/{assetId}/checkout` | Semántica: `expected_checkin` **anterior** a `checkout_at` | Rechazo por validación de fecha; sin asignación | ⛔ FAIL 1.ª corrida → **INC-02** → ✅ PASS tras fix |
 | CP-FI-02-API | `Integracion/AssetCheckoutInterfaceTest.php` | `POST api/v1/hardware/{asset}/checkout` | La misma falla semántica por la capa REST | `status=error`; sin asignación | ⛔ FAIL 1.ª corrida (respondía `success`) → ✅ PASS tras fix |
 
+<<<<<<< HEAD
 **Casos nuevos del grupo — resiliencia y refuerzos (2026-07-08):**
 
 | #CP | Archivo de Prueba | Endpoint / Frontera | Entrada | Esperado | Real |
@@ -121,6 +139,8 @@ El laboratorio del docente usa **Supertest/Postman (Node)**, pero permite elegir
 | CP-INT12 | `Integracion/DepreciacionIntegracionTest.php` | `Asset::getLinearDepreciatedValue()` | Costo + fecha compra + depreciación (vía modelo) | Valor depreciado coherente (0…costo, monótono) | ✅ PASS |
 | CP-INT13 | `Integracion/StatusLabelDisponibilidadTest.php` | `availableForCheckout()` / `POST .../checkout` | Estados deployable / pending / archived / undeployable | Elegible solo si deployable | ✅ PASS |
 
+=======
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 > La tabla completa de casos y su mapeo a endpoints está en el Plan §4.2. La evidencia de la corrida está en `HITO-3/Integracion/Evidencias/RESULTADO-CORRIDA-DOCKER-Feature.md`.
 
 **Matriz heredado vs aporte del grupo (síntesis):**
@@ -128,9 +148,15 @@ El laboratorio del docente usa **Supertest/Postman (Node)**, pero permite elegir
 | | Heredado (proyecto original) | Aporte del grupo (Hito 3) |
 |--|------------------------------|---------------------------|
 | Flujos | INT-01…INT-10 (292 archivos / 1509 métodos) | Ejecución + documentación + entorno Docker reproducible |
+<<<<<<< HEAD
 | Tests propios | — | **Suite `tests/Feature/Integracion/` completa (24 casos):** FI-01/02/03, CPF-08, INT-07, INT-11, INT-12, INT-13 + corrección del test heredado de asientos de licencia |
 | Análisis | — | Clasificación de 4 fallos (3 dialecto + 1 defecto de prueba) · **1 defecto del sistema encontrado y corregido (INC-02)** |
 | Cobertura de aporte | — | ✅ **Completo** — todos los flujos nuevos diseñados en el Plan fueron implementados y ejecutados |
+=======
+| Tests propios | — | 1 test de integración (`AssetCheckoutTest::test_license_seats_are_assigned_to_user_upon_checkout`), **corregido** · **FI-01/FI-02** (`Integracion/AssetCheckoutInterfaceTest.php`, 4 métodos / 18 aserciones) |
+| Análisis | — | Clasificación de 4 fallos (3 dialecto + 1 defecto de prueba) · **1 defecto del sistema encontrado y corregido (INC-02)** |
+| Pendiente | — | FI-03 + INT-11/12/13 (diseñados, por implementar) |
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 
 ---
 
@@ -184,11 +210,19 @@ El laboratorio del docente usa **Supertest/Postman (Node)**, pero permite elegir
 | PASS (tras fix + MariaDB) | 1653 (100 % de dialecto/lógica) |
 | Defectos de prueba encontrados | 1 (INC-01, resuelto) |
 | **Defectos del sistema encontrados** | **1 (INC-02, detectado por CP-FI-02, resuelto)** |
+<<<<<<< HEAD
 | **Tests nuevos del grupo (`tests/Feature/Integracion/`)** | **24 casos — SQLite: 24/24 PASS · MariaDB: 19 PASS + 5 incomplete (CustomFields, por diseño)** |
 | Regresión del fix INC-02 | 140 tests / 488 aserciones — 0 fallos |
 | Observaciones de entorno | 1 (OBS-01, dialecto) |
 | Aserciones totales (suite heredada) | 6090 |
 | Duración corrida completa (heredada) | ~32 min |
+=======
+| Tests nuevos del grupo ejecutados | 4 métodos / 18 aserciones (FI-01a/b, FI-02 UI/API) — 4/4 PASS tras fix |
+| Regresión del fix INC-02 | 140 tests / 488 aserciones — 0 fallos |
+| Observaciones de entorno | 1 (OBS-01, dialecto) |
+| Aserciones totales (corrida) | 6090 |
+| Duración corrida completa | ~32 min |
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 
 ---
 
@@ -199,7 +233,11 @@ El laboratorio del docente usa **Supertest/Postman (Node)**, pero permite elegir
 | Flujos INT-01…INT-10 ejecutados y documentados | ✅ |
 | Cero FAIL al cierre (o defectos registrados) | ✅ (INC-01 e INC-02 resueltos; 3 dialecto documentados) |
 | Defectos registrados con Reporte de Incidente | ✅ (INC-01, INC-02) |
+<<<<<<< HEAD
 | Tests nuevos del grupo: FI-01/02/03, CPF-08, INT-07, INT-11/12/13 | ✅ **Completo** — 24 casos implementados y ejecutados |
+=======
+| Tests nuevos del grupo: FI-01/02/03 e INT-11/12/13 | 🟡 Parcial — **FI-01 y FI-02 ✅ ejecutados**; FI-03 e INT-11/12/13 pendientes |
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 | Resultados documentados en el Informe | ✅ (este documento) |
 
 ---
@@ -210,9 +248,14 @@ El laboratorio del docente usa **Supertest/Postman (Node)**, pero permite elegir
 2. **Las pruebas unitarias exitosas no bastan:** la corrida reveló un defecto de prueba (INC-01) que solo emerge al ejercitar la pila completa con eventos/listeners reales.
 3. **El motor de BD importa (RI-03):** SQLite genera falsos negativos por dialecto; la variante **`test-mysql`** debe ser la **corrida oficial** (paridad con producción/COTS = integración *Large*).
 4. **Entorno reproducible logrado:** el runner Docker garantiza mismas condiciones para todo el grupo y resuelve la incidencia de memoria.
+<<<<<<< HEAD
 5. **La inyección de fallas rinde frutos:** los casos **FI-01/FI-02/FI-03** validaron el manejo de peticiones erróneas, malintencionadas o en colisión de estado en la capa de control, y **FI-02 destapó un defecto real del sistema (INC-02)** — Snipe-IT aceptaba una devolución anterior a la entrega — corregido y verificado con regresión completa. Esto confirma que las suites heredadas, aun siendo amplias, no cubrían la coherencia semántica entre fechas.
 6. **Aporte del grupo completado:** se implementaron y ejecutaron los **24 casos** de `tests/Feature/Integracion/` (FI-01/02/03, CPF-08, INT-07 FMCS, INT-11 CustomFields, INT-12 Depreciación, INT-13 StatusLabel), verdes en SQLite y en MariaDB (salvo los de campos personalizados, omitidos por diseño en MySQL como en la suite original). El plan de pruebas de integración queda **cubierto al 100 %**.
 7. **Trabajo siguiente (no-código):** publicación en Wiki, cierre de Issues/Project y presentación del Sprint 3; a futuro, integración *Large* (LDAP/SAML/correo real) con dobles de prueba.
+=======
+5. **La inyección de fallas rinde frutos (v1.1):** los casos **FI-01/FI-02** validaron el manejo de peticiones erróneas o malintencionadas en la capa de control, y **FI-02 destapó un defecto real del sistema (INC-02)** — Snipe-IT aceptaba una devolución anterior a la entrega — corregido y verificado con regresión completa. Esto confirma que las suites heredadas, aun siendo amplias, no cubrían la coherencia semántica entre fechas.
+6. **Recomendación / trabajo siguiente:** implementar y ejecutar **FI-03** (resiliencia/doble checkout) e **INT-11/12/13** (áreas débiles), ya diseñados en el Plan, para completar el aporte propio del grupo.
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 
 ---
 
@@ -228,6 +271,25 @@ El error "Allowed memory size exhausted" al correr toda la suite se debía al `m
 - `HITO-3/Integracion/docker-compose.test.yml`, `Dockerfile.test`, `README-ENTORNO-DOCKER.md` — entorno reproducible.
 - `HITO-3/Integracion/Evidencias/RESULTADO-FI01-FI02-InyeccionFallas.md` — resultados FI-01/FI-02, reporte INC-02 y fix (con logs y capturas en `Evidencias/FI-01-FI-02/`).
 
+<<<<<<< HEAD
+=======
+## Anexo D — Capturas de ejecución FI-01 / FI-02 (inyección de fallas de interfaz)
+
+**Corrida ANTES del fix — CP-FI-02 revela el defecto INC-02 (FI-01 en verde, FI-02 en rojo):**
+
+![Corrida antes del fix: FI-02 falla (INC-02)](capturas/FI-02-INC02-antes-del-fix.png)
+
+**Corrida DESPUÉS del fix — 4/4 en verde (18 aserciones):**
+
+![Corrida después del fix: todo verde](capturas/FI-01-FI-02-verdes-despues-del-fix.png)
+
+**Ejecución por caso:**
+
+![Ejecución de los casos FI-01](capturas/FI-01.png)
+
+![Ejecución de los casos FI-02](capturas/FI-02.png)
+
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 ---
 
 ## Historial de cambios
@@ -236,6 +298,9 @@ El error "Allowed memory size exhausted" al correr toda la suite se debía al `m
 |---------|-------|---------|
 | 1.0 | 2026-07-04 | Informe inicial: ejecución de la suite de integración en Docker, clasificación de 4 fallos (3 dialecto + INC-01 resuelto), matriz heredado/aporte, métricas, cuestionario. |
 | 1.1 | 2026-07-05 | Resultado Real de FI-01/FI-02 (inyección de fallas de interfaz, `AssetCheckoutInterfaceTest.php`); reporte de incidente **INC-02** (defecto del sistema: `expected_checkin` anterior a `checkout_at` aceptado) con fix verificado y regresión de 140 tests. Autor: Jeanpiero. |
+<<<<<<< HEAD
 | 1.2 | 2026-07-08 | **Cierre de integración:** FI-03, CPF-08, INT-07 (FMCS), INT-11, INT-12, INT-13 implementados y ejecutados (24 casos en `tests/Feature/Integracion/`). Corrida oficial MariaDB 19 PASS + 5 incomplete (CustomFields por diseño). Actualizados §3, §6, §8, §9, §10 y matriz. Plan cubierto al 100 %. |
+=======
+>>>>>>> 5177912f796a6ef783d574b5736701bf74c2e502
 
 *Fin del documento — Informe de Pruebas de Integración (Hito 3).*

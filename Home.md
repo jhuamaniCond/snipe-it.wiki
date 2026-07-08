@@ -31,8 +31,7 @@ Toda la información publicada está **verificada contra el repositorio real**. 
 - [Matriz de Trazabilidad](Matriz-de-Trazabilidad)
 - [Cobertura y Estado Real del Proyecto](Cobertura-y-Estado-del-Proyecto)
 
-### Hito 3 — Sprint 3-4 (integración, sistema, aceptación y cierre)
-- [Informe de Pruebas de Integración](Informe-de-Pruebas-de-Integracion)
+### Hito 3 — Sprint 3-4 (sistema, aceptación y cierre)
 - [Plan de Pruebas de Sistema](Plan-de-Pruebas-de-Sistema)
 - [Informe de Pruebas de Sistema](Informe-de-Pruebas-de-Sistema)
 - [Plan de Pruebas de Aceptación](Plan-de-Pruebas-de-Aceptacion)
