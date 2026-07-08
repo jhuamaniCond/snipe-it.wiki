@@ -16,6 +16,8 @@
 - [Cobertura y Estado Real](Cobertura-y-Estado-del-Proyecto)
 
 **Hito 3 · Sprint 3-4**
+- [Informe Pruebas Integración](Informe-de-Pruebas-de-Integracion)
 - [Plan Pruebas de Sistema](Plan-de-Pruebas-de-Sistema)
+- [Informe Pruebas de Sistema](Informe-de-Pruebas-de-Sistema)
 - [Plan Pruebas de Aceptación](Plan-de-Pruebas-de-Aceptacion)
 - [Conclusiones y Recomendaciones](Conclusiones-y-Recomendaciones)
