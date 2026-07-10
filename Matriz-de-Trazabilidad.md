@@ -5,10 +5,10 @@
 | Campo | Detalle |
 |-------|---------|
 | **Documento** | Matriz de Trazabilidad General — Snipe-IT |
-| **Versión** | 1.1 |
+| **Versión** | 1.2 |
 | **Hito / Sprint** | Hito 2 / Sprint 2 (base) · actualizada en Hito 3 con los informes de Integración, Sistema y Aceptación |
 | **Fecha de elaboración** | 2026-06-12 |
-| **Última revisión** | 2026-07-10 (enlace a informes ejecutados del Hito 3) |
+| **Última revisión** | 2026-07-10 (§3.1 trazabilidad de criterios de aceptación ACC ↔ RF ↔ nivel) |
 
 ---
 
@@ -51,6 +51,24 @@ Asegurar que **cada requisito funcional** está cubierto por al menos un caso de
 > ⁽¹⁾ En el Hito 2 **CPF-05** (disponibilidad por *status label* no desplegable) y **CPF-08** (agotamiento de asientos de licencia) **no contaban con prueba funcional automatizada**. En el **Hito 3** el grupo añadió su cobertura de integración automatizada: **CPF-08** (`LicenseSeatExhaustionTest`) e **INT-13** (`StatusLabelDisponibilidadTest`), ambas **verdes en SQLite y MariaDB**. Ver [Informe de Pruebas de Integración](Informe-de-Pruebas-de-Integracion) §3.
 >
 > **Nota sobre subcasos:** el [Diseño de Casos de Pruebas Funcionales](Diseno-de-Casos-de-Pruebas-Funcionales) v2.0 desglosa los 11 casos principales en **30 subcasos** `CPF-XX.n` (positivos, negativos y de valores límite). Esta matriz traza el caso principal; el detalle de subcasos y su evidencia se mantiene en el informe funcional.
+
+---
+
+## 3.1 Trazabilidad de criterios de aceptación (ACC ↔ RF ↔ nivel de prueba)
+
+Cada criterio de aceptación se respalda con evidencia **ejecutada y verde** de los niveles inferiores. Detalle y veredicto en el [Informe de Pruebas de Aceptación](Informe-de-Pruebas-de-Aceptacion) §3–§4.
+
+| Criterio | Requisito(s) | Funcional | Integración | Sistema / E2E | Veredicto |
+|----------|--------------|-----------|-------------|---------------|-----------|
+| ACC-01 | RF-01 | CPF-01/02 | INT-01 | E2E-02 (diseñado) | ✅ Aceptado |
+| ACC-02 | RF-02 | CPF-03 | INT-01 · **FI-01/02** (INC-02 corregido) | E2E-03 (diseñado) | ✅ Aceptado |
+| ACC-03 | RF-03 | CPF-04 | INT-02 · **FI-03** | E2E-04 (diseñado) | ✅ Aceptado |
+| ACC-04 | RF-04/RF-05 | CPF-06/07 | INT-04 · **CPF-08** | E2E-05 (diseñado) | ✅ Aceptado |
+| ACC-05 | RF-06 | CPF-09 | INT-05 | — | ✅ Aceptado |
+| ACC-06 | RF-09 (control de acceso) | — | INT-08 | NF-SEC-01 (302 + cabeceras) | ✅ Aceptado |
+| ACC-07 | FMCS (multiempresa) | — | **INT-07** (FMCS *cross-company*) | — | ✅ Aceptado |
+
+> Veredicto global del acta: **Producto Aceptado con observación** (revalidación E2E por UI en estabilización; no bloqueante). Sin defectos de severidad alta abiertos.
 
 ---
 

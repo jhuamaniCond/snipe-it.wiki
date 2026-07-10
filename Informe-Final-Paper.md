@@ -65,7 +65,7 @@ En el nivel de **sistema**, probar todos los atributos no funcionales es inviabl
 
 Para el recorrido de extremo a extremo (**E2E**) se adoptó la herramienta acorde al *stack*: así como en integración HTTP el rol de Supertest lo cumple la suite `Feature` de PHPUnit, en E2E el rol de Cypress/Playwright lo cumple **Laravel Dusk**, que controla un navegador real. Esta correspondencia herramienta–*stack* es coherente con la recomendación de elegir instrumentos que se integren de forma nativa con la plataforma bajo prueba [2].
 
-**Figura 1 –** Pirámide de pruebas aplicada a Snipe-IT (unitario: 279 métodos; integración: 1653 casos; sistema: 6 recorridos E2E + 7 verificaciones no funcionales; aceptación: 7 criterios). *Fuente: elaboración propia.*
+**Figura 1 –** Pirámide de pruebas aplicada a Snipe-IT (unitario: 1 021 métodos, cobertura 85.14 %; integración: 1 653 casos efectivos; sistema: 6 recorridos E2E + 7 verificaciones no funcionales; aceptación: 7 criterios). *Fuente: elaboración propia.*
 ⟦Insertar aquí la figura de la pirámide de pruebas (puede construirse con los números de la tabla de resultados).⟧
 
 ---
@@ -76,7 +76,7 @@ Para el recorrido de extremo a extremo (**E2E**) se adoptó la herramienta acord
 
 **Snipe-IT** es una aplicación web libre y de código abierto para la **gestión de activos y licencias de TI** (inventario de equipos, asignación a empleados, control de licencias por asientos, consumibles, accesorios y componentes). Está desarrollada en **PHP 8.2+ sobre Laravel 12**, se distribuye bajo licencia **AGPL-3.0-or-later** y es mantenida por Grokability; el proyecto se trabajó sobre el *fork* académico `jhuamaniCond/snipe-it`. Es un producto maduro y ampliamente adoptado, lo que lo convierte en un caso representativo de **sistema real en producción** más que en un ejercicio de laboratorio.
 
-Desde el punto de vista estructural, el sistema comprende (medición verificada sobre el repositorio): **41 modelos** Eloquent, **91 controladores** (61 web + 30 API), **22 políticas** de autorización, **29 factories** y **444 migraciones**. Trae de fábrica una base de pruebas considerable: **45 archivos / 279 métodos** de pruebas unitarias y **292 archivos** de pruebas de integración (nivel `Feature`), lo que impone una estrategia de **aprovechar, documentar y ampliar** en lugar de reescribir.
+Desde el punto de vista estructural, el sistema comprende (medición verificada sobre el repositorio): **41 modelos** Eloquent, **91 controladores** (61 web + 30 API), **22 políticas** de autorización, **29 factories** y **444 migraciones**. Trae de fábrica una base de pruebas considerable —principalmente de **integración**: **≈296 archivos / 1 509 métodos** en `tests/Feature/`— y una base **unitaria** menor que el grupo **amplió** durante el proyecto (de ≈279 a **1 021 métodos**, cobertura de líneas 85.14 %). Esto impone una estrategia de **aprovechar, documentar y ampliar** en lugar de reescribir; el árbol actual suma **170 archivos unitarios** y **302 de integración**.
 
 El **componente identificado** como núcleo del estudio es el conjunto de **operaciones de inventario**: alta de activos con *asset tag* único (RF-01), **checkout/checkin** de activos (RF-02/RF-03), gestión de **licencias por asientos** (RF-04/RF-05), consumibles (RF-06), reglas de borrado referencial de categorías (RF-07), disponibilidad según *status label* (RF-08), autenticación (RF-09), gestión de usuarios (RF-10) y **checkout/checkin de accesorios** (RF-11). La frontera `AssetCheckoutController → Asset::checkOut()` se eligió como punto de **inyección de fallas de interfaz** por concentrar validación, cambio de estado y bitácora.
 
@@ -90,7 +90,7 @@ El **componente identificado** como núcleo del estudio es el conjunto de **oper
 
 El trabajo se organizó por **hitos y sprints** siguiendo Scrum, con soporte DevOps (GitHub Projects, Issues, Actions y Wiki). Toda la documentación se estructuró conforme a **ISO/IEC/IEEE 29119-3**, separando de forma estricta lo **diseñado** de lo **ejecutado** y evitando consignar resultados no obtenidos como si hubieran pasado.
 
-**(1) Pruebas unitarias (caja blanca).** Se inventarió y ejecutó la suite unitaria existente (`tests/Unit`, 279 métodos) con **PHPUnit** y se priorizaron brechas por módulo (AssetModel, Consumable, License, Statuslabel). La cobertura se mide en CI mediante el *workflow* `tests-unit-coverage.yml` (PCOV) sobre `app/`.
+**(1) Pruebas unitarias (caja blanca).** Se inventarió la suite unitaria heredada y se ejecutó una **campaña de cobertura** con **PHPUnit + PCOV** que priorizó brechas por módulo (AssetModel, Consumable, License, Statuslabel), elevando la cobertura de líneas del núcleo de dominio del **8.49 % al 85.14 %** (16 915/19 868) y llevando la suite a **1 021 métodos** en 170 archivos. La medición se automatiza en CI mediante el *workflow* `tests-unit-coverage.yml` y se respalda con el artefacto verificable `clover.xml`. En el proceso se detectaron y corrigieron **3 defectos reales** de producción (p. ej., en `BooleanEncrypted` y `CheckinAssetNotification`).
 
 **(2) Pruebas funcionales (caja negra, manual).** Se diseñaron **15 casos principales (CPF-01…CPF-15) y 46 subcasos** que cubren los 11 requisitos funcionales, combinando **partición de equivalencia, valores límite, tablas de decisión y transición de estados**. La ejecución fue manual sobre Snipe-IT desplegado con **Docker Compose**, registrando veredicto (Conforme/No conforme/Bloqueado) y **evidencia por captura**.
 
@@ -108,7 +108,7 @@ La **trazabilidad** requisito ↔ caso ↔ evidencia ↔ resultado se consolidó
 
 *(componentes, requisitos probados, casos diseñados, resultados, métricas)*
 
-**Cobertura y volumen.** Se cubrieron los **11 requisitos funcionales** (RF-01…RF-11) con **15 casos principales y 46 subcasos** de caja negra; **13 de 15** cuentan además con cobertura automatizada de referencia. La base de pruebas del producto asciende a **279 métodos unitarios** y **1653 casos de integración efectivos**.
+**Cobertura y volumen.** Se cubrieron los **11 requisitos funcionales** (RF-01…RF-11) con **15 casos principales y 46 subcasos** de caja negra; **13 de 15** cuentan además con cobertura automatizada de referencia. La suite alcanzó **1 021 métodos unitarios** (cobertura de líneas **85.14 %** en el núcleo de dominio) y **1 653 casos de integración efectivos**.
 
 **Nivel funcional (Hito 2).** De 61 casos ejecutados (15 principales + 46 subcasos), **60 resultaron Conforme** y **1 No conforme**: el caso **CPF-12.2** (bloqueo por exceso de intentos de *login*), registrado como defecto **INC-RF09-001**; se constató que la prueba de *throttling* de referencia está suprimida (`markTestIncomplete`) por inestabilidad del *Rate Limiter*. No hubo casos bloqueados.
 
@@ -122,7 +122,7 @@ La **trazabilidad** requisito ↔ caso ↔ evidencia ↔ resultado se consolidó
 
 | Nivel | Casos / alcance | Resultado | Defectos |
 |-------|-----------------|-----------|----------|
-| Unitario | 279 métodos (suite del producto) | Cobertura medida en CI | — |
+| Unitario | 1 021 métodos (campaña de cobertura) | 85.14 % líneas (núcleo) · en verde | 3 corregidos |
 | Funcional (caja negra) | 15 casos + 46 subcasos (RF-01…RF-11) | 60 Conforme · 1 No conforme · 0 Bloqueado | INC-RF09-001 |
 | Integración | 1653 casos + 24 propios | 1649/1653 SQLite · 100 % con MariaDB+fix | INC-01, **INC-02** |
 | Sistema | 7 no funcionales + 6 E2E | NF 4/4 PASS · E2E en estabilización | 0 (1 observación) |

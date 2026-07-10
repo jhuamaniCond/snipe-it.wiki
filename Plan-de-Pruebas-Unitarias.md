@@ -51,7 +51,7 @@ Este documento define la estrategia, el alcance y la planificación de las **pru
 
 ## 3. Alcance: inventario unitario verificado
 
-Conteo de métodos de prueba medido directamente sobre `tests/Unit/`. **Total verificado: 45 archivos / 279 métodos.**
+Conteo de métodos de prueba medido sobre `tests/Unit/` **al inicio de la campaña** (línea base heredada). **Punto de partida: 45 archivos / 279 métodos** (cobertura de líneas 8.49 %). Tras ejecutar este plan, la suite creció a **170 archivos / 1 021 métodos** con **85.14 %** de cobertura de líneas en el núcleo de dominio; los resultados finales se consignan en el [Informe de Pruebas Unitarias](Informe-de-Pruebas-Unitarias). El inventario por módulo de esta sección corresponde al **estado base** que orientó la priorización de brechas.
 
 ### 3.1 Módulos en alcance y su estado real
 
