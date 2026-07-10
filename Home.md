@@ -4,7 +4,7 @@
 **Producto bajo prueba:** [Snipe-IT](https://github.com/grokability/snipe-it) — sistema libre de gestión de activos y licencias de TI
 **Fork de trabajo:** [`jhuamaniCond/snipe-it`](https://github.com/jhuamaniCond/snipe-it)
 **Estándar de referencia:** ISO/IEC/IEEE 29119 (Parte 2: Procesos; Parte 3: Documentación)
-**Última actualización del índice:** 2026-06-12
+**Última actualización del índice:** 2026-07-10
 
 ---
 
@@ -36,7 +36,9 @@ Toda la información publicada está **verificada contra el repositorio real**. 
 - [Plan de Pruebas de Sistema](Plan-de-Pruebas-de-Sistema)
 - [Informe de Pruebas de Sistema](Informe-de-Pruebas-de-Sistema)
 - [Plan de Pruebas de Aceptación](Plan-de-Pruebas-de-Aceptacion)
+- [Informe de Pruebas de Aceptación](Informe-de-Pruebas-de-Aceptacion)
 - [Conclusiones y Recomendaciones](Conclusiones-y-Recomendaciones)
+- [Informe Final — Artículo formato IEEE](Informe-Final-Paper)
 
 ---
 
