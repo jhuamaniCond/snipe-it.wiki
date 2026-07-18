@@ -1,0 +1,119 @@
+# Guion de ejecución manual — RF-09 (Autenticar a un usuario · login / logout)
+
+> Checklist para la sesión de pruebas funcionales de caja negra del **RF-09** (casos CPF-12 y subcasos .1–.4).
+> Diseño asociado: `Diseno-de-Casos-de-Pruebas-Funcionales.md` · Resultados a volcar en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-09).
+
+| Campo | Detalle |
+|-------|---------|
+| Requisito | RF-09 — Autenticar a un usuario (login / logout) |
+| Casos | CPF-12 (+ .1 .2 .3 .4) |
+| Ambiente | Docker local — http://localhost:8000 |
+| Ejecutor | Usuario admin/superusuario creado en el setup |
+| Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-09/` |
+| Fecha de ejecución | __________ |
+| Responsable | __________ |
+
+---
+
+## A) Acceso
+
+| Campo | Valor |
+|---|---|
+| URL | http://localhost:8000 |
+| Usuario admin (ejecutor) | __________ |
+| Contraseña | __________ |
+
+> El admin (superusuario) cubre CPF-12, .1, .3 y .4. **CPF-12.2** usa el usuario limitado `alimitada` para forzar el throttling.
+
+---
+
+## B) Precondiciones y datos
+
+> ✅ **Datos necesarios:**
+
+| Recurso | Valor | Uso |
+|---|---|---|
+| Usuario admin activo | Superusuario con contraseña conocida | CPF-12 (login válido) |
+| Usuario limitado | `alimitada` / `Password123!` (sin Superuser/Admin) | CPF-12.2 (throttling) |
+| URL interna protegida | Ej: `http://localhost:8000/hardware` | CPF-12.4 (acceso sin sesión) |
+
+> Si no existe `alimitada`, créalo desde **People → Create New**:
+> - First Name: `Ana`, Last Name: `Limitada`, Username: `alimitada`
+> - Email: `ana.limitada@qa.com`, Password / Confirm: `Password123!`
+> - **NO** marcar Superuser ni Admin. Permisos básicos o ninguno.
+
+---
+
+## C) Ejecución paso a paso
+
+Flujo de login: **Ir a `/login` → ingresar credenciales → pulsar Login.**
+Flujo de logout: **Estando autenticado → menú de usuario → botón Logout.**
+Verificación UI: tras login exitoso se redirige al dashboard; tras logout se redirige a la pantalla de login.
+
+### CPF-12 — Inicio de sesión con credenciales válidas
+- **Usuario:** admin (superusuario)
+- **Acción:** Ir a `http://localhost:8000/login` → ingresar usuario y contraseña correctos → **Login**
+- **Esperado:** el usuario queda **autenticado**, es redirigido al **dashboard** y se registra el inicio de sesión exitoso
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12.png`
+
+### CPF-12.1 — Credenciales inválidas → rechazo
+- **Acción:** estando en la pantalla de login, ingresar un usuario existente pero con **contraseña incorrecta** → **Login**
+- **Esperado:** **rechazo** (no autentica), muestra mensaje de error y registra el intento fallido
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-1.png`
+
+### CPF-12.2 — Bloqueo por throttling (exceso de intentos)
+- **Usuario:** `alimitada` / `Password123!`
+- **Acción:** estando en la pantalla de login, ingresar **más de 15 intentos fallidos consecutivos** (por ejemplo, 20 intentos con contraseña incorrecta)
+- **Esperado:** tras superar el límite de intentos, el sistema **bloquea temporalmente** nuevos intentos (throttling). Muestra mensaje de "demasiados intentos" o similar
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-2.png`
+- **Nota:** en la versión actual del repositorio, el test automatizado de throttling está suprimido (`markTestIncomplete`) por inestabilidad del Rate Limiter. Verificar manualmente.
+
+### CPF-12.3 — Cierre de sesión (logout)
+- **Precondición:** usuario autenticado (admin)
+- **Acción:** hacer clic en el menú de usuario (esquina superior derecha) → **Logout**
+- **Esperado:** la sesión se cierra; el usuario es redirigido a la pantalla de login; al intentar acceder a una página interna se exige login nuevamente
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-3.png`
+
+### CPF-12.4 — Acceso sin autenticar → redirección a login
+- **Precondición:** sesión cerrada (sin autenticar)
+- **Acción:** intentar acceder directamente a una página interna (ej: `http://localhost:8000/hardware`)
+- **Esperado:** el sistema **redirige** automáticamente a la pantalla de login (`/login`); no se muestra el contenido interno
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-4.png`
+
+---
+
+## D) Verificación técnica (opcional, además de la captura)
+
+```powershell
+# Verificar intentos de login registrados
+docker compose exec db mariadb -u snipeit -pchangeme1234 snipeit -e "SELECT id, user_id, username, action_type, created_at FROM login_logs ORDER BY id DESC LIMIT 10;"
+```
+
+```powershell
+# Verificar throttling (si aplica)
+docker compose exec db mariadb -u snipeit -pchangeme1234 snipeit -e "SELECT * FROM throttle ORDER BY id DESC LIMIT 10;"
+```
+
+- CPF-12 OK → fila en `login_logs` con `action_type='login'` (éxito).
+- CPF-12.1 OK → fila en `login_logs` con `action_type='login-failed'`.
+- CPF-12.2 OK → tras N intentos fallidos, el sistema bloquea; filas en `throttle`.
+- CPF-12.3 OK → sesión destruida; al acceder a ruta interna redirige a `/login`.
+- CPF-12.4 OK → redirección a `/login`; sin acceso a contenido interno.
+
+---
+
+## E) Resumen de veredictos
+
+| Caso | Condición | Veredicto | Evidencia | Defecto (Issue) |
+|------|-----------|-----------|-----------|-----------------|
+| CPF-12   | Login con credenciales válidas | ☐ C ☐ NC ☐ B | `CPF-12.png`   | |
+| CPF-12.1 | Credenciales inválidas → rechazo | ☐ C ☐ NC ☐ B | `CPF-12-1.png` | |
+| CPF-12.2 | Bloqueo por throttling | ☐ C ☐ NC ☐ B | `CPF-12-2.png` | |
+| CPF-12.3 | Cierre de sesión (logout) | ☐ C ☐ NC ☐ B | `CPF-12-3.png` | |
+| CPF-12.4 | Acceso sin autenticar → redirección | ☐ C ☐ NC ☐ B | `CPF-12-4.png` | |
+
+C = Conforme · NC = No conforme · B = Bloqueado
+
+---
+
+*Fin del guion RF-09. Volcar los veredictos en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-09).*
