@@ -10,8 +10,8 @@
 | Ambiente | Nube (DigitalOcean) — http://159.223.135.124/ |
 | Ejecutor | Usuario admin: `jhuamanicond` / `Hola12345` |
 | Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-11/` |
-| Fecha de ejecución | __________ |
-| Responsable | __________ |
+| Fecha de ejecución | 18/07/2026 |
+| Responsable | Juan Sergio Zeballos Perez |
 
 ---
 
@@ -56,48 +56,48 @@ Verificación UI: el contador **Remaining/Disponibles** del accesorio baja en la
 - **Accesorio:** `Mouse Logitech` (4 disponibles)
 - **Formulario:** Checkout to = **User** → `jperez`; Qty `1`; Note `CPF-14`
 - **Esperado:** entrega registrada; **disponibles 4 → 3**; History muestra `checkout`
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-14.png`
 
 ### CPF-14.1 — Checkout a una ubicación
 - **Accesorio:** `Mouse Logitech`
 - **Formulario:** Checkout to = **Location** → `Oficina Lima`; Qty `1`; Note `CPF-14.1`
 - **Esperado:** entrega a la ubicación; **disponibles −1**
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-1.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-14.1.png`
 
 ### CPF-14.2 — Checkout a un activo
 - **Accesorio:** `Mouse Logitech`
 - **Formulario:** Checkout to = **Asset** → `QA-A-001`; Qty `1`; Note `CPF-14.2`
 - **Esperado:** entrega al activo; **disponibles −1**
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-2.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-14.2.png`
 
 ### CPF-14.3 — Sin unidades disponibles → rechazo
 - **Accesorio:** `Teclado QA` (**0 disponibles**)
 - **Acción:** intentar Checkout de `Teclado QA`
 - **Esperado:** **rechazo** (no hay unidades disponibles); el botón Checkout no procede o muestra error; sin nueva entrega
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-3.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-14.3.png`
 
 ### CPF-14.4 — Destino ausente → error de validación
 - **Accesorio:** `Mouse Logitech`
 - **Acción:** pulsar Checkout **sin elegir destino** (dejar “Checkout to” vacío)
 - **Esperado:** **error de validación** (destino obligatorio); no se entrega
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-4.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-14.4.png`
 
 ### CPF-14.5 — Sin permiso de checkout → 403
 - **Acción:** cerrar sesión, entrar con `alimitada` / `Password123!`. Con esa cuenta el listado **Accessories aparece vacío/oculto** (ya no tiene permiso). Para forzar el **403 explícito**, abrir directamente la URL del formulario de checkout: `http://159.223.135.124/accessories/1/checkout` (Mouse Logitech = id 1).
 - **Esperado:** página **403 / sin permiso** (o redirección con error); el botón Checkout no está disponible
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-5.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-14.5.png`
 - **Nota:** que `alimitada` no vea accesorios en el listado **ya es evidencia** de la falta de permiso; el 403 al entrar a la URL directa lo confirma.
 
 ### CPF-15 — Checkin de accesorio (devuelve la unidad)
 - **Accesorio:** `Mouse Logitech` → fila de **Juan Perez** ya entregada (precondición)
 - **Acción:** Accessories → `Mouse Logitech` → en la fila de `jperez`, botón **Checkin** → confirmar
 - **Esperado:** la unidad se devuelve; **disponibles +1**; History muestra `checkin`
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-15.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-15.png`
 
 ### CPF-15.1 — Checkin sin permiso → 403
 - **Acción:** con `alimitada` / `Password123!`, intentar el checkin de una unidad de `Mouse Logitech`. URL directa: `http://159.223.135.124/accessories/1/checkin` (Mouse Logitech = id 1).
 - **Esperado:** **403** / sin permiso; el botón Checkin no está disponible
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-15-1.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-15.1.png`
 
 ---
 
@@ -123,16 +123,44 @@ docker compose exec db mariadb -u snipeit -pchangeme1234 snipeit -e "SELECT acti
 
 | Caso | Destino / condición | Veredicto | Evidencia | Defecto (Issue) |
 |------|---------------------|-----------|-----------|-----------------|
-| CPF-14   | Mouse → usuario (disp. −1) | ☐ C ☐ NC ☐ B | `CPF-14.png`   | |
-| CPF-14.1 | Mouse → ubicación          | ☐ C ☐ NC ☐ B | `CPF-14-1.png` | |
-| CPF-14.2 | Mouse → activo             | ☐ C ☐ NC ☐ B | `CPF-14-2.png` | |
-| CPF-14.3 | Teclado QA (0 disp.) → rechazo | ☐ C ☐ NC ☐ B | `CPF-14-3.png` | |
-| CPF-14.4 | sin destino → validación   | ☐ C ☐ NC ☐ B | `CPF-14-4.png` | |
-| CPF-14.5 | sin permiso → 403          | ☐ C ☐ NC ☐ B | `CPF-14-5.png` | |
-| CPF-15   | checkin (disp. +1)         | ☐ C ☐ NC ☐ B | `CPF-15.png`   | |
-| CPF-15.1 | checkin sin permiso → 403  | ☐ C ☐ NC ☐ B | `CPF-15-1.png` | |
+| CPF-14   | Mouse → usuario (disp. −1) | ☑ C ☐ NC ☐ B | `CPF-14.png`   | |
+| CPF-14.1 | Mouse → ubicación          | ☑ C ☐ NC ☐ B | `CPF-14.1.png` | |
+| CPF-14.2 | Mouse → activo             | ☑ C ☐ NC ☐ B | `CPF-14.2.png` | |
+| CPF-14.3 | Teclado QA (0 disp.) → rechazo | ☑ C ☐ NC ☐ B | `CPF-14.3.png` | |
+| CPF-14.4 | sin destino → validación   | ☑ C ☐ NC ☐ B | `CPF-14.4.png` | |
+| CPF-14.5 | sin permiso → 403          | ☑ C ☐ NC ☐ B | `CPF-14.5.png` | |
+| CPF-15   | checkin (disp. +1)         | ☑ C ☐ NC ☐ B | `CPF-15.png`   | |
+| CPF-15.1 | checkin sin permiso → 403  | ☑ C ☐ NC ☐ B | `CPF-15.1.png` | |
 
 C = Conforme · NC = No conforme · B = Bloqueado
+
+---
+
+## F) Evidencias (capturas)
+
+### CPF-14 — Checkout a usuario
+![CPF-14](CPF-14.png)
+
+### CPF-14.1 — Checkout a ubicación
+![CPF-14.1](CPF-14.1.png)
+
+### CPF-14.2 — Checkout a activo
+![CPF-14.2](CPF-14.2.png)
+
+### CPF-14.3 — Sin unidades disponibles → rechazo
+![CPF-14.3](CPF-14.3.png)
+
+### CPF-14.4 — Destino ausente → validación
+![CPF-14.4](CPF-14.4.png)
+
+### CPF-14.5 — Sin permiso → 403
+![CPF-14.5](CPF-14.5.png)
+
+### CPF-15 — Checkin (devolución)
+![CPF-15](CPF-15.png)
+
+### CPF-15.1 — Checkin sin permiso → 403
+![CPF-15.1](CPF-15.1.png)
 
 ---
 
