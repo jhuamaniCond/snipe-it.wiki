@@ -10,8 +10,8 @@
 | Ambiente | Nube (DigitalOcean) — http://159.223.135.124/ |
 | Ejecutor | Usuario admin: `jhuamanicond` / `Hola12345` |
 | Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-10/` |
-| Fecha de ejecución | __________ |
-| Responsable | __________ |
+| Fecha de ejecución | 18/07/2026 |
+| Responsable | Juan Sergio Zeballos Perez |
 
 ---
 
@@ -60,22 +60,22 @@ Verificación UI: tras crear/editar se muestra mensaje de éxito y el usuario ap
   - Activated: Sí (marcado)
   - **Save**
 - **Esperado:** el usuario se crea, redirige con mensaje de éxito y aparece en el listado **People** con username `jdoe`
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-13.png`
 
 ### CPF-13.1 — Nombre ausente → rechazo
 - **Acción:** People → **Create New** → dejar **First Name vacío**; completar los demás campos obligatorios (Username, Password, Confirm Password) → **Save**
 - **Esperado:** **rechazo** con error de validación: *"The first name field is required"* (o similar); el usuario **no** se crea
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-1.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-13.1.png`
 
 ### CPF-13.2 — Contraseña sin confirmar → rechazo
 - **Acción:** People → **Create New** → completar First Name, Username, Email; ingresar Password `Password123!` pero dejar **Confirm Password vacío o con valor diferente** → **Save**
 - **Esperado:** **rechazo** con error de validación: *"The password confirmation does not match"* (o similar); el usuario **no** se crea
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-2.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-13.2.png`
 
 ### CPF-13.3 — Sin permiso de creación → 403
 - **Acción:** cerrar sesión, entrar con `alimitada` / `Password123!`. Intentar acceder a `http://159.223.135.124/users/create` (URL directa de creación de usuarios)
 - **Esperado:** acceso **prohibido (403)**; el botón "Create New" no está disponible para este usuario; no puede crear usuarios
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-3.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-13.3.png`
 
 ### CPF-13.4 — Edición de usuario
 - **Usuario a editar:** `jperez` (Juan Perez)
@@ -84,13 +84,13 @@ Verificación UI: tras crear/editar se muestra mensaje de éxito y el usuario ap
   - Phone: `999888777`
   - **Save**
 - **Esperado:** los cambios se guardan; mensaje de éxito; al volver a abrir el perfil de `jperez` se ven los nuevos valores (Job Title, Phone)
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-4.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-13.4.png`
 
 ### CPF-13.5 — No-admin intenta otorgar superusuario
 - **Precondición:** crear un usuario **no-admin** (sin Superuser ni Admin) que tenga permiso de crear usuarios. O bien, estando logueado como admin, crear un usuario nuevo marcando **Superuser = NO** pero que tenga permiso de crear usuarios.
 - **Acción:** con ese usuario no-admin, ir a People → **Create New** → completar datos válidos y marcar **Superuser = SÍ** → **Save**
 - **Esperado:** el permiso de superusuario **no se concede** (el sistema lo ignora o lo revoca); el usuario creado no tiene privilegios de superusuario
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-5.png`
+- **Veredicto:** ☑ C ☐ NC ☐ B — Evidencia: `CPF-13.5.png`
 - **Nota:** este caso verifica que un usuario sin permisos de admin no puede escalar privilegios. Si no es posible crear un usuario con permisos de creación pero sin Superuser, puede simularse modificando los permisos de `alimitada` para darle solo `users.create` sin Superuser/Admin.
 
 ---
@@ -120,14 +120,36 @@ docker compose exec db mariadb -u snipeit -pchangeme1234 snipeit -e "SELECT id, 
 
 | Caso | Condición | Veredicto | Evidencia | Defecto (Issue) |
 |------|-----------|-----------|-----------|-----------------|
-| CPF-13   | Alta de usuario válido | ☐ C ☐ NC ☐ B | `CPF-13.png`   | |
-| CPF-13.1 | Nombre ausente → rechazo | ☐ C ☐ NC ☐ B | `CPF-13-1.png` | |
-| CPF-13.2 | Contraseña sin confirmar → rechazo | ☐ C ☐ NC ☐ B | `CPF-13-2.png` | |
-| CPF-13.3 | Sin permiso de creación → 403 | ☐ C ☐ NC ☐ B | `CPF-13-3.png` | |
-| CPF-13.4 | Edición de usuario | ☐ C ☐ NC ☐ B | `CPF-13-4.png` | |
-| CPF-13.5 | No-admin no escala a superusuario | ☐ C ☐ NC ☐ B | `CPF-13-5.png` | |
+| CPF-13   | Alta de usuario válido | ☑ C ☐ NC ☐ B | `CPF-13.png`   | |
+| CPF-13.1 | Nombre ausente → rechazo | ☑ C ☐ NC ☐ B | `CPF-13.1.png` | |
+| CPF-13.2 | Contraseña sin confirmar → rechazo | ☑ C ☐ NC ☐ B | `CPF-13.2.png` | |
+| CPF-13.3 | Sin permiso de creación → 403 | ☑ C ☐ NC ☐ B | `CPF-13.3.png` | |
+| CPF-13.4 | Edición de usuario | ☑ C ☐ NC ☐ B | `CPF-13.4.png` | |
+| CPF-13.5 | No-admin no escala a superusuario | ☑ C ☐ NC ☐ B | `CPF-13.5.png` | |
 
 C = Conforme · NC = No conforme · B = Bloqueado
+
+---
+
+## F) Evidencias (capturas)
+
+### CPF-13 — Alta de usuario válido
+![CPF-13](CPF-13.png)
+
+### CPF-13.1 — Nombre ausente → rechazo
+![CPF-13.1](CPF-13.1.png)
+
+### CPF-13.2 — Contraseña sin confirmar → rechazo
+![CPF-13.2](CPF-13.2.png)
+
+### CPF-13.3 — Sin permiso → 403
+![CPF-13.3](CPF-13.3.png)
+
+### CPF-13.4 — Edición de usuario
+![CPF-13.4](CPF-13.4.png)
+
+### CPF-13.5 — No-admin no escala a superusuario
+![CPF-13.5](CPF-13.5.png)
 
 ---
 
