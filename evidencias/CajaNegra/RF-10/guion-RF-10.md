@@ -134,22 +134,22 @@ C = Conforme · NC = No conforme · B = Bloqueado
 ## F) Evidencias (capturas)
 
 ### CPF-13 — Alta de usuario válido
-![CPF-13](CPF-13.png)
+<img width="1920" height="1027" alt="CPF-13" src="https://github.com/user-attachments/assets/54fb7897-4764-414a-b673-254e68d84fdd" />
 
 ### CPF-13.1 — Nombre ausente → rechazo
-![CPF-13.1](CPF-13.1.png)
+<img width="1920" height="1028" alt="CPF-13 1" src="https://github.com/user-attachments/assets/ee1f6da0-db7c-4935-b8b3-d431c990c66b" />
 
 ### CPF-13.2 — Contraseña sin confirmar → rechazo
-![CPF-13.2](CPF-13.2.png)
+<img width="1920" height="1028" alt="CPF-13 2" src="https://github.com/user-attachments/assets/cab6e574-15b8-4d50-8b9a-5ef71c88c93d" />
 
 ### CPF-13.3 — Sin permiso → 403
-![CPF-13.3](CPF-13.3.png)
+<img width="1920" height="1025" alt="CPF-13 3" src="https://github.com/user-attachments/assets/40802c0e-3a20-4e46-a84b-7007bb792827" />
 
 ### CPF-13.4 — Edición de usuario
-![CPF-13.4](CPF-13.4.png)
+<img width="1920" height="1026" alt="CPF-13 4" src="https://github.com/user-attachments/assets/78ace769-5498-4b6c-a39b-acf18a3c4527" />
 
 ### CPF-13.5 — No-admin no escala a superusuario
-![CPF-13.5](CPF-13.5.png)
+<img width="1920" height="1035" alt="CPF-13 5" src="https://github.com/user-attachments/assets/6794b4b3-3900-4e42-989a-5f70a56f9d40" />
 
 ---
 
