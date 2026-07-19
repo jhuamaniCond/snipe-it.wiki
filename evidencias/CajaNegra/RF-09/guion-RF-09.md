@@ -10,8 +10,8 @@
 | Ambiente | Nube (DigitalOcean) — http://159.223.135.124/ |
 | Ejecutor | Usuario admin: `jhuamanicond` / `Hola12345` |
 | Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-09/` |
-| Fecha de ejecución | __________ |
-| Responsable | __________ |
+| Fecha de ejecución | 18/07/2026 |
+| Responsable | Juan Sergio Zeballos Perez |
 
 ---
 
