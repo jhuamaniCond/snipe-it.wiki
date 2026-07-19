@@ -7,8 +7,8 @@
 |-------|---------|
 | Requisito | RF-10 — Registrar y editar un usuario |
 | Casos | CPF-13 (+ .1 .2 .3 .4 .5) |
-| Ambiente | Docker local — http://localhost:8000 |
-| Ejecutor | Usuario admin/superusuario creado en el setup |
+| Ambiente | Nube (DigitalOcean) — http://159.223.135.124/ |
+| Ejecutor | Usuario admin: `jhuamanicond` / `Hola12345` |
 | Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-10/` |
 | Fecha de ejecución | __________ |
 | Responsable | __________ |
@@ -19,9 +19,9 @@
 
 | Campo | Valor |
 |---|---|
-| URL | http://localhost:8000 |
-| Usuario admin (ejecutor) | __________ |
-| Contraseña | __________ |
+| URL | http://159.223.135.124/ |
+| Usuario admin (ejecutor) | `jhuamanicond` |
+| Contraseña | `Hola12345` |
 
 > El admin (superusuario) cubre CPF-13, .1, .2, .4 y .5. Solo **CPF-13.3** usa el usuario limitado `alimitada`.
 
@@ -73,7 +73,7 @@ Verificación UI: tras crear/editar se muestra mensaje de éxito y el usuario ap
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-2.png`
 
 ### CPF-13.3 — Sin permiso de creación → 403
-- **Acción:** cerrar sesión, entrar con `alimitada` / `Password123!`. Intentar acceder a `http://localhost:8000/users/create` (URL directa de creación de usuarios)
+- **Acción:** cerrar sesión, entrar con `alimitada` / `Password123!`. Intentar acceder a `http://159.223.135.124/users/create` (URL directa de creación de usuarios)
 - **Esperado:** acceso **prohibido (403)**; el botón "Create New" no está disponible para este usuario; no puede crear usuarios
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-13-3.png`
 

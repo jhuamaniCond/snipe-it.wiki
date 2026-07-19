@@ -7,8 +7,8 @@
 |-------|---------|
 | Requisito | RF-11 — Asignar y devolver un accesorio (checkout / checkin) |
 | Casos | CPF-14 (+ .1 .2 .3 .4 .5) · CPF-15 (+ .1) |
-| Ambiente | Docker local — http://localhost:8000 |
-| Ejecutor | Usuario admin/superusuario creado en el setup |
+| Ambiente | Nube (DigitalOcean) — http://159.223.135.124/ |
+| Ejecutor | Usuario admin: `jhuamanicond` / `Hola12345` |
 | Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-11/` |
 | Fecha de ejecución | __________ |
 | Responsable | __________ |
@@ -19,9 +19,9 @@
 
 | Campo | Valor |
 |---|---|
-| URL | http://localhost:8000 |
-| Usuario admin (ejecutor) | __________ |
-| Contraseña | __________ |
+| URL | http://159.223.135.124/ |
+| Usuario admin (ejecutor) | `jhuamanicond` |
+| Contraseña | `Hola12345` |
 
 > El admin (superusuario) cubre CPF-14, .1, .2, .3, .4 y CPF-15. Solo **CPF-14.5** y **CPF-15.1** usan el usuario limitado `alimitada`.
 
@@ -41,7 +41,7 @@
 | Activo destino | `QA-A-001` | CPF-14.2 |
 | Usuario sin permiso | `alimitada` / `Password123!` (sin Superuser/Admin) | CPF-14.5, CPF-15.1 |
 
-> Lista de accesorios: `http://localhost:8000/accessories`.
+> Lista de accesorios: `http://159.223.135.124/accessories`.
 > Si la BD se recrea, vuelve a sembrar con `seed_rf05_rf11.php` o crea a mano: Category `Accesorios` (tipo Accessory) → Accessory `Mouse Logitech` qty 5 → Accessory `Teclado QA` qty 1 (y entrega su única unidad para dejarlo en 0).
 
 ---
@@ -83,7 +83,7 @@ Verificación UI: el contador **Remaining/Disponibles** del accesorio baja en la
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-4.png`
 
 ### CPF-14.5 — Sin permiso de checkout → 403
-- **Acción:** cerrar sesión, entrar con `alimitada` / `Password123!`. Con esa cuenta el listado **Accessories aparece vacío/oculto** (ya no tiene permiso). Para forzar el **403 explícito**, abrir directamente la URL del formulario de checkout: `http://localhost:8000/accessories/1/checkout` (Mouse Logitech = id 1).
+- **Acción:** cerrar sesión, entrar con `alimitada` / `Password123!`. Con esa cuenta el listado **Accessories aparece vacío/oculto** (ya no tiene permiso). Para forzar el **403 explícito**, abrir directamente la URL del formulario de checkout: `http://159.223.135.124/accessories/1/checkout` (Mouse Logitech = id 1).
 - **Esperado:** página **403 / sin permiso** (o redirección con error); el botón Checkout no está disponible
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-14-5.png`
 - **Nota:** que `alimitada` no vea accesorios en el listado **ya es evidencia** de la falta de permiso; el 403 al entrar a la URL directa lo confirma.
@@ -95,7 +95,7 @@ Verificación UI: el contador **Remaining/Disponibles** del accesorio baja en la
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-15.png`
 
 ### CPF-15.1 — Checkin sin permiso → 403
-- **Acción:** con `alimitada` / `Password123!`, intentar el checkin de una unidad de `Mouse Logitech`. URL directa: `http://localhost:8000/accessories/1/checkin` (Mouse Logitech = id 1).
+- **Acción:** con `alimitada` / `Password123!`, intentar el checkin de una unidad de `Mouse Logitech`. URL directa: `http://159.223.135.124/accessories/1/checkin` (Mouse Logitech = id 1).
 - **Esperado:** **403** / sin permiso; el botón Checkin no está disponible
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-15-1.png`
 

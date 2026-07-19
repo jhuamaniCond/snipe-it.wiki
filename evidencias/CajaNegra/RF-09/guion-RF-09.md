@@ -7,8 +7,8 @@
 |-------|---------|
 | Requisito | RF-09 — Autenticar a un usuario (login / logout) |
 | Casos | CPF-12 (+ .1 .2 .3 .4) |
-| Ambiente | Docker local — http://localhost:8000 |
-| Ejecutor | Usuario admin/superusuario creado en el setup |
+| Ambiente | Nube (DigitalOcean) — http://159.223.135.124/ |
+| Ejecutor | Usuario admin: `jhuamanicond` / `Hola12345` |
 | Evidencia | Capturas en esta carpeta `trabajoLibelula/evidencias/CajaNegra/RF-09/` |
 | Fecha de ejecución | __________ |
 | Responsable | __________ |
@@ -19,9 +19,9 @@
 
 | Campo | Valor |
 |---|---|
-| URL | http://localhost:8000 |
-| Usuario admin (ejecutor) | __________ |
-| Contraseña | __________ |
+| URL | http://159.223.135.124/ |
+| Usuario admin (ejecutor) | `jhuamanicond` |
+| Contraseña | `Hola12345` |
 
 > El admin (superusuario) cubre CPF-12, .1, .3 y .4. **CPF-12.2** usa el usuario limitado `alimitada` para forzar el throttling.
 
@@ -35,7 +35,7 @@
 |---|---|---|
 | Usuario admin activo | Superusuario con contraseña conocida | CPF-12 (login válido) |
 | Usuario limitado | `alimitada` / `Password123!` (sin Superuser/Admin) | CPF-12.2 (throttling) |
-| URL interna protegida | Ej: `http://localhost:8000/hardware` | CPF-12.4 (acceso sin sesión) |
+| URL interna protegida | Ej: `http://159.223.135.124/hardware` | CPF-12.4 (acceso sin sesión) |
 
 > Si no existe `alimitada`, créalo desde **People → Create New**:
 > - First Name: `Ana`, Last Name: `Limitada`, Username: `alimitada`
@@ -52,7 +52,7 @@ Verificación UI: tras login exitoso se redirige al dashboard; tras logout se re
 
 ### CPF-12 — Inicio de sesión con credenciales válidas
 - **Usuario:** admin (superusuario)
-- **Acción:** Ir a `http://localhost:8000/login` → ingresar usuario y contraseña correctos → **Login**
+- **Acción:** Ir a `http://159.223.135.124/login` → ingresar usuario y contraseña correctos → **Login**
 - **Esperado:** el usuario queda **autenticado**, es redirigido al **dashboard** y se registra el inicio de sesión exitoso
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12.png`
 
@@ -76,7 +76,7 @@ Verificación UI: tras login exitoso se redirige al dashboard; tras logout se re
 
 ### CPF-12.4 — Acceso sin autenticar → redirección a login
 - **Precondición:** sesión cerrada (sin autenticar)
-- **Acción:** intentar acceder directamente a una página interna (ej: `http://localhost:8000/hardware`)
+- **Acción:** intentar acceder directamente a una página interna (ej: `http://159.223.135.124/hardware`)
 - **Esperado:** el sistema **redirige** automáticamente a la pantalla de login (`/login`); no se muestra el contenido interno
 - **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-4.png`
 
