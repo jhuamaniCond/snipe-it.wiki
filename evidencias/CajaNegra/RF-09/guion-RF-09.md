@@ -119,19 +119,19 @@ C = Conforme · NC = No conforme · B = Bloqueado
 ## F) Evidencias (capturas)
 
 ### CPF-12 — Login exitoso
-![CPF-12](CPF-12.png)
+<img width="1917" height="1029" alt="CPF-12" src="https://github.com/user-attachments/assets/160061e5-4fc5-4baa-9f1f-1d6ea8b97872" />
 
 ### CPF-12.1 — Credenciales inválidas
-![CPF-12.1](CPF-12.1.png)
+<img width="1920" height="1028" alt="CPF-12 1" src="https://github.com/user-attachments/assets/86755045-4926-48cf-802b-f3a8f2e5278f" />
 
 ### CPF-12.2 — Throttling (No conforme)
-![CPF-12.2](CPF-12.2.png)
+<img width="1920" height="1030" alt="CPF-12 2" src="https://github.com/user-attachments/assets/b15c6b1e-c63f-43c1-9855-6161d2f9664d" />
 
 ### CPF-12.3 — Logout
-![CPF-12.3](CPF-12.3.png)
+<img width="1920" height="1028" alt="CPF-12 3" src="https://github.com/user-attachments/assets/85918d22-b015-41f1-9013-2d1f6abb4b2c" />
 
 ### CPF-12.4 — Acceso sin sesión → redirección a login
-![CPF-12.4](CPF-12.4.png)
+<img width="1920" height="1028" alt="CPF-12 4" src="https://github.com/user-attachments/assets/0e0790e1-5d88-4235-8b09-c5e62b5c8f7a" />
 
 ---
 
