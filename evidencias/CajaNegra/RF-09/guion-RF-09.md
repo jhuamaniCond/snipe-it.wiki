@@ -106,13 +106,32 @@ docker compose exec db mariadb -u snipeit -pchangeme1234 snipeit -e "SELECT * FR
 
 | Caso | Condición | Veredicto | Evidencia | Defecto (Issue) |
 |------|-----------|-----------|-----------|-----------------|
-| CPF-12   | Login con credenciales válidas | ☐ C ☐ NC ☐ B | `CPF-12.png`   | |
-| CPF-12.1 | Credenciales inválidas → rechazo | ☐ C ☐ NC ☐ B | `CPF-12-1.png` | |
-| CPF-12.2 | Bloqueo por throttling | ☐ C ☐ NC ☐ B | `CPF-12-2.png` | |
-| CPF-12.3 | Cierre de sesión (logout) | ☐ C ☐ NC ☐ B | `CPF-12-3.png` | |
-| CPF-12.4 | Acceso sin autenticar → redirección | ☐ C ☐ NC ☐ B | `CPF-12-4.png` | |
+| CPF-12   | Login con credenciales válidas | ☑ C ☐ NC ☐ B | `CPF-12.png`   | |
+| CPF-12.1 | Credenciales inválidas → rechazo | ☑ C ☐ NC ☐ B | `CPF-12-1.png` | |
+| CPF-12.2 | Bloqueo por throttling | ☐ C ☑ NC ☐ B | `CPF-12-2.png` | INC-RF09-001 |
+| CPF-12.3 | Cierre de sesión (logout) | ☑ C ☐ NC ☐ B | `CPF-12-3.png` | |
+| CPF-12.4 | Acceso sin autenticar → redirección | ☑ C ☐ NC ☐ B | `CPF-12-4.png` | |
 
 C = Conforme · NC = No conforme · B = Bloqueado
+
+---
+
+## F) Evidencias (capturas)
+
+### CPF-12 — Login exitoso
+![CPF-12](CPF-12.png)
+
+### CPF-12.1 — Credenciales inválidas
+![CPF-12-1](CPF-12.1.png)
+
+### CPF-12.2 — Throttling (No conforme)
+![CPF-12-2](CPF-12.2.png)
+
+### CPF-12.3 — Logout
+![CPF-12-3](CPF-12.3.png)
+
+### CPF-12.4 — Acceso sin sesión → redirección a login
+![CPF-12-4](CPF-12.4.png)
 
 ---
 
