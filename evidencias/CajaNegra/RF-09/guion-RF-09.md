@@ -59,26 +59,26 @@ Verificación UI: tras login exitoso se redirige al dashboard; tras logout se re
 ### CPF-12.1 — Credenciales inválidas → rechazo
 - **Acción:** estando en la pantalla de login, ingresar un usuario existente pero con **contraseña incorrecta** → **Login**
 - **Esperado:** **rechazo** (no autentica), muestra mensaje de error y registra el intento fallido
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-1.png`
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12.1.png`
 
 ### CPF-12.2 — Bloqueo por throttling (exceso de intentos)
 - **Usuario:** `alimitada` / `Password123!`
 - **Acción:** estando en la pantalla de login, ingresar **más de 15 intentos fallidos consecutivos** (por ejemplo, 20 intentos con contraseña incorrecta)
 - **Esperado:** tras superar el límite de intentos, el sistema **bloquea temporalmente** nuevos intentos (throttling). Muestra mensaje de "demasiados intentos" o similar
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-2.png`
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12.2.png`
 - **Nota:** en la versión actual del repositorio, el test automatizado de throttling está suprimido (`markTestIncomplete`) por inestabilidad del Rate Limiter. Verificar manualmente.
 
 ### CPF-12.3 — Cierre de sesión (logout)
 - **Precondición:** usuario autenticado (admin)
 - **Acción:** hacer clic en el menú de usuario (esquina superior derecha) → **Logout**
 - **Esperado:** la sesión se cierra; el usuario es redirigido a la pantalla de login; al intentar acceder a una página interna se exige login nuevamente
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-3.png`
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12.3.png`
 
 ### CPF-12.4 — Acceso sin autenticar → redirección a login
 - **Precondición:** sesión cerrada (sin autenticar)
 - **Acción:** intentar acceder directamente a una página interna (ej: `http://159.223.135.124/hardware`)
 - **Esperado:** el sistema **redirige** automáticamente a la pantalla de login (`/login`); no se muestra el contenido interno
-- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12-4.png`
+- **Veredicto:** ☐ Conforme ☐ No conforme ☐ Bloqueado — Evidencia: `CPF-12.4.png`
 
 ---
 
@@ -107,10 +107,10 @@ docker compose exec db mariadb -u snipeit -pchangeme1234 snipeit -e "SELECT * FR
 | Caso | Condición | Veredicto | Evidencia | Defecto (Issue) |
 |------|-----------|-----------|-----------|-----------------|
 | CPF-12   | Login con credenciales válidas | ☑ C ☐ NC ☐ B | `CPF-12.png`   | |
-| CPF-12.1 | Credenciales inválidas → rechazo | ☑ C ☐ NC ☐ B | `CPF-12-1.png` | |
-| CPF-12.2 | Bloqueo por throttling | ☐ C ☑ NC ☐ B | `CPF-12-2.png` | INC-RF09-001 |
-| CPF-12.3 | Cierre de sesión (logout) | ☑ C ☐ NC ☐ B | `CPF-12-3.png` | |
-| CPF-12.4 | Acceso sin autenticar → redirección | ☑ C ☐ NC ☐ B | `CPF-12-4.png` | |
+| CPF-12.1 | Credenciales inválidas → rechazo | ☑ C ☐ NC ☐ B | `CPF-12.1.png` | |
+| CPF-12.2 | Bloqueo por throttling | ☐ C ☑ NC ☐ B | `CPF-12.2.png` | INC-RF09-001 |
+| CPF-12.3 | Cierre de sesión (logout) | ☑ C ☐ NC ☐ B | `CPF-12.3.png` | |
+| CPF-12.4 | Acceso sin autenticar → redirección | ☑ C ☐ NC ☐ B | `CPF-12.4.png` | |
 
 C = Conforme · NC = No conforme · B = Bloqueado
 
@@ -122,16 +122,16 @@ C = Conforme · NC = No conforme · B = Bloqueado
 ![CPF-12](CPF-12.png)
 
 ### CPF-12.1 — Credenciales inválidas
-![CPF-12-1](CPF-12.1.png)
+![CPF-12.1](CPF-12.1.png)
 
 ### CPF-12.2 — Throttling (No conforme)
-![CPF-12-2](CPF-12.2.png)
+![CPF-12.2](CPF-12.2.png)
 
 ### CPF-12.3 — Logout
-![CPF-12-3](CPF-12.3.png)
+![CPF-12.3](CPF-12.3.png)
 
 ### CPF-12.4 — Acceso sin sesión → redirección a login
-![CPF-12-4](CPF-12.4.png)
+![CPF-12.4](CPF-12.4.png)
 
 ---
 
