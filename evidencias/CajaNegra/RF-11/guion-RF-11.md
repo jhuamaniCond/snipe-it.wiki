@@ -139,28 +139,28 @@ C = Conforme · NC = No conforme · B = Bloqueado
 ## F) Evidencias (capturas)
 
 ### CPF-14 — Checkout a usuario
-![CPF-14](CPF-14.png)
+<img width="1920" height="1028" alt="CPF-14" src="https://github.com/user-attachments/assets/9b14fe82-3169-4d0b-bc29-a14f3dab4230" />
 
 ### CPF-14.1 — Checkout a ubicación
-![CPF-14.1](CPF-14.1.png)
+<img width="1907" height="1027" alt="CPF-14 1" src="https://github.com/user-attachments/assets/8ea67090-6b72-466d-b2fc-738dff9670a4" />
 
 ### CPF-14.2 — Checkout a activo
-![CPF-14.2](CPF-14.2.png)
+<img width="1920" height="1027" alt="CPF-14 2" src="https://github.com/user-attachments/assets/9980221c-19c7-4d3b-94ba-0785136612df" />
 
 ### CPF-14.3 — Sin unidades disponibles → rechazo
-![CPF-14.3](CPF-14.3.png)
+<img width="1920" height="1030" alt="CPF-14 3" src="https://github.com/user-attachments/assets/37e02ade-f407-44fe-a509-b3d1ad715623" />
 
 ### CPF-14.4 — Destino ausente → validación
-![CPF-14.4](CPF-14.4.png)
+<img width="1920" height="1023" alt="CPF-14 4" src="https://github.com/user-attachments/assets/86566c18-3b25-4b64-9fcc-0c90520eed92" />
 
 ### CPF-14.5 — Sin permiso → 403
-![CPF-14.5](CPF-14.5.png)
+<img width="1920" height="1027" alt="CPF-14 5" src="https://github.com/user-attachments/assets/7c6dd0b9-88d5-47e9-bf41-c3200b07308c" />
 
 ### CPF-15 — Checkin (devolución)
-![CPF-15](CPF-15.png)
+<img width="1920" height="1027" alt="CPF-15" src="https://github.com/user-attachments/assets/516496ab-9e0c-4043-b392-6be2a52f1eca" />
 
 ### CPF-15.1 — Checkin sin permiso → 403
-![CPF-15.1](CPF-15.1.png)
+<img width="1915" height="1026" alt="CPF-15 1" src="https://github.com/user-attachments/assets/9a0536c4-6227-47ea-b969-878a9b1214b7" />
 
 ---
 
