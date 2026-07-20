@@ -7,12 +7,12 @@
 
 **Hito 2 · Sprint 2**
 - [Plan de Distribución](Plan-de-Distribución)
+- [Plan de Pruebas (maestro)](Plan-de-Pruebas)
 - [Plan Pruebas Unitarias](Plan-de-Pruebas-Unitarias)
 - [Plan Unitarias · Módulos Secundarios](Plan-de-Pruebas-Unitarias-‐-Módulos-Secundarios)
 - [Informe Pruebas Unitarias](Informe-de-Pruebas-Unitarias)
-- [Diseño Casos Funcionales](Diseno-de-Casos-de-Pruebas-Funcionales)
-- [Diseño Casos Caja Negra](Diseño-de-Casos-de-Pruebas-‐-Caja-Negra)
-- [Informe Casos Funcionales](Informe-de-Casos-de-Pruebas-Funcionales)
+- [Plan Pruebas Caja Negra](Plan-de-Pruebas-de-Caja-Negra)
+- [Informe Pruebas Caja Negra](Informe-de-Pruebas-de-Caja-Negra)
 - [Plan Pruebas Integración](Plan-de-Pruebas-de-Integracion)
 - [Pipeline CI/CD](Pipeline-CI-CD)
 - [Arquitectura DevOps](Arquitectura-DevOps)

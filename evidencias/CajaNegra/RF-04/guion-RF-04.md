@@ -1,7 +1,7 @@
 # Guion de ejecución manual — RF-04 (Crear una licencia con N asientos)
 
 > Checklist para la sesión de pruebas funcionales de caja negra del **RF-04** (caso CPF-06 y subcasos .1–.5).
-> Diseño asociado: `Diseno-de-Casos-de-Pruebas-Funcionales.md` · Resultados a volcar en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-04).
+> Diseño asociado: `Plan-de-Pruebas-de-Caja-Negra.md` · Resultados a volcar en `Informe-de-Pruebas-de-Caja-Negra.md` (sección RF-04).
 
 | Campo | Detalle |
 |-------|---------|
@@ -126,4 +126,4 @@ C = Conforme · NC = No conforme · B = Bloqueado
 
 ---
 
-*Fin del guion RF-04. Volcar los veredictos en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-04).*
+*Fin del guion RF-04. Volcar los veredictos en `Informe-de-Pruebas-de-Caja-Negra.md` (sección RF-04).*

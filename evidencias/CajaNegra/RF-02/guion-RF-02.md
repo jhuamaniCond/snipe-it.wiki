@@ -1,7 +1,7 @@
 # Guion de ejecución manual — RF-02 (Asignar un activo a un destino · checkout)
 
 > Checklist para la sesión de pruebas funcionales de caja negra del **RF-02** (casos CPF-03 y subcasos .1–.7).
-> Diseño asociado: `Diseno-de-Casos-de-Pruebas-Funcionales.md` · Resultados a volcar en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-02).
+> Diseño asociado: `Plan-de-Pruebas-de-Caja-Negra.md` · Resultados a volcar en `Informe-de-Pruebas-de-Caja-Negra.md` (sección RF-02).
 
 | Campo | Detalle |
 |-------|---------|
@@ -187,4 +187,4 @@ C = Conforme · NC = No conforme · B = Bloqueado
 
 ---
 
-*Fin del guion RF-02. Volcar los veredictos en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-02).*
+*Fin del guion RF-02. Volcar los veredictos en `Informe-de-Pruebas-de-Caja-Negra.md` (sección RF-02).*

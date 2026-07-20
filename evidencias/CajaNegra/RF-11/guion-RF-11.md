@@ -1,7 +1,7 @@
 # Guion de ejecución manual — RF-11 (Asignar y devolver un accesorio · checkout / checkin)
 
 > Checklist para la sesión de pruebas funcionales de caja negra del **RF-11** (casos CPF-14, .1–.5 y CPF-15, .1).
-> Diseño asociado: `Diseno-de-Casos-de-Pruebas-Funcionales.md` · Resultados a volcar en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-11).
+> Diseño asociado: `Plan-de-Pruebas-de-Caja-Negra.md` · Resultados a volcar en `Informe-de-Pruebas-de-Caja-Negra.md` (sección RF-11).
 
 | Campo | Detalle |
 |-------|---------|
@@ -164,4 +164,4 @@ C = Conforme · NC = No conforme · B = Bloqueado
 
 ---
 
-*Fin del guion RF-11. Volcar los veredictos en `Informe-de-Casos-de-Pruebas-Funcionales.md` (sección RF-11).*
+*Fin del guion RF-11. Volcar los veredictos en `Informe-de-Pruebas-de-Caja-Negra.md` (sección RF-11).*

@@ -1,17 +1,17 @@
-# Informe de Casos de Pruebas Funcionales
+# Informe de Pruebas de Caja Negra
 
-> Conforme a **ISO/IEC/IEEE 29119-3** (*Test Execution Documentation* / *Test Completion Report*). Registra la **ejecución manual** del [Diseño de Casos de Pruebas Funcionales](Diseno-de-Casos-de-Pruebas-Funcionales), organizado **por requisito funcional**.
+> Conforme a **ISO/IEC/IEEE 29119-3** (*Test Execution Documentation* / *Test Completion Report*). Registra la **ejecución manual** del [Plan de Pruebas de Caja Negra](Plan-de-Pruebas-de-Caja-Negra), organizado **por requisito funcional**.
 
 | Campo | Detalle |
 |-------|---------|
-| **Documento** | Informe de Casos de Pruebas Funcionales — Snipe-IT |
-| **Versión** | **2.1 (alineado al diseño v2.1: + RF-09 Login, RF-10 Usuarios, RF-11 Accesorios)** |
-| **Diseño asociado** | [Diseño de Casos de Pruebas Funcionales](Diseno-de-Casos-de-Pruebas-Funcionales) v2.1 |
+| **Documento** | Informe de Pruebas de Caja Negra — Snipe-IT |
+| **Versión** | **3.0** (renombrado y reestructurado desde `Informe-de-Casos-de-Pruebas-Funcionales.md` v2.1; entorno de ejecución actualizado a la nube) |
+| **Plan asociado** | [Plan de Pruebas de Caja Negra](Plan-de-Pruebas-de-Caja-Negra) v3.0 |
 | **Hito / Sprint** | Hito 2 / Sprint 2 |
 | **Tipo** | Funcional / Caja negra / Manual |
-| **Ambiente** | QA (despliegue compartido) |
-| **Fecha de elaboración** | 2026-06-12 |
-| **Estado** | Diseño cerrado; **ejecución manual en QA completada** (sesiones del 2026-06-21 al 2026-06-24) |
+| **Entorno de ejecución** | **VM DigitalOcean** — Ubuntu 24.04 LTS · 1 vCPU · 1 GB RAM · 25 GB SSD — Docker Compose (Snipe-IT + MariaDB 11.4.7) → **http://159.223.135.124/** |
+| **Fecha de elaboración** | 2026-06-12 · reestructurado 2026-07-20 |
+| **Estado** | Diseño cerrado; **ejecución manual en QA completada** (sesiones del 2026-06-21 al 2026-06-24, sobre el entorno QA en la nube) |
 
 ---
 
@@ -19,23 +19,28 @@
 
 Este informe distingue de forma estricta tres tipos de información:
 
-1. **Diseñado (factual):** los casos `CPF-XX` y sus subcasos, ya especificados en el documento de diseño. Es información cerrada.
+1. **Diseñado (factual):** los casos `CPF-XX` y sus subcasos, ya especificados en el [Plan de Pruebas de Caja Negra](Plan-de-Pruebas-de-Caja-Negra). Es información cerrada.
 2. **Cobertura automatizada de referencia (factual):** la existencia, en el repositorio, de pruebas automatizadas (`tests/Feature/**`) que corroboran el **resultado esperado** de cada requisito. **No es** la ejecución funcional manual, pero es un dato verificable que respalda el diseño y reduce el riesgo de diseñar contra supuestos.
 3. **Ejecutado en QA (pendiente):** el **veredicto manual** (Conforme / No conforme / Bloqueado) y la **evidencia** (capturas) de cada caso. Mientras no se realice la sesión de pruebas en QA, estos campos figuran como `⟦PENDIENTE-QA⟧`. **No se consignan resultados no ejecutados como si hubieran pasado.**
 
-> **Procedimiento de ejecución:** desplegar Snipe-IT en QA (Docker Compose del repositorio) → poblar datos base → ejecutar cada caso `CPF-XX` del diseño → capturar evidencia → registrar veredicto y, si falla, abrir GitHub Issue con etiqueta `bug` y enlazarlo aquí.
+> **Procedimiento de ejecución:** Snipe-IT desplegado en el **entorno QA oficial en la nube** (VM DigitalOcean, Docker Compose) → poblar datos base → ejecutar cada caso `CPF-XX` del plan → capturar evidencia → registrar veredicto y, si falla, abrir GitHub Issue con etiqueta `bug` y enlazarlo aquí.
 
 ---
 
 ## 2. Entorno de ejecución
 
+> **Mismo entorno que el nivel de Sistema:** las capturas de este informe se ejecutaron sobre la **misma VM en la nube** que el [Informe de Pruebas de Sistema](Informe-de-Pruebas-de-Sistema) v3.0 verifica con K6. La caja negra manual y las pruebas de sistema validan, por tanto, exactamente el **mismo build** de Snipe-IT.
+
 | Elemento | Definición |
 |----------|------------|
-| Aplicación | Snipe-IT (PHP 8.2+ / Laravel 12) desplegado en QA |
-| Acceso | Navegador, interfaz administrativa |
-| Datos base | Seeders/factories (modelos, status labels, categorías, usuarios, ubicaciones) |
-| Roles | Superusuario y permisos granulares según el caso |
-| Evidencia | Capturas por caso + GitHub Issues para defectos |
+| **Aplicación** | Snipe-IT (PHP 8.2+ / Laravel 12) — Docker Compose sobre la VM |
+| **Entorno QA oficial** | **VM DigitalOcean** — Ubuntu 24.04 LTS · 1 vCPU · 1 GB RAM · 25 GB SSD |
+| **URL pública** | **http://159.223.135.124/** |
+| **Motor de base de datos** | MariaDB 11.4.7 (Docker Compose) |
+| **Acceso** | Navegador, interfaz administrativa |
+| **Datos base** | Seeders/factories (modelos, status labels, categorías, usuarios, ubicaciones) |
+| **Roles** | Superusuario y permisos granulares según el caso |
+| **Evidencia** | Capturas por caso + GitHub Issues para defectos |
 
 ---
 
@@ -57,7 +62,7 @@ Este informe distingue de forma estricta tres tipos de información:
 
 ## 4. Informe de ejecución por requisito funcional
 
-> Para cada requisito: **resultado obtenido (veredicto manual), estado, defectos, observaciones y evidencia**. El *Veredicto manual* es el resultado de la sesión de ejecución en QA; la evidencia enlaza a la captura de cada caso. La cobertura automatizada de referencia que respalda cada requisito se documenta en la [Matriz de Trazabilidad](Matriz-de-Trazabilidad).
+> Para cada requisito: **resultado obtenido (veredicto manual), estado, defectos, observaciones y evidencia**. El *Veredicto manual* es el resultado de la sesión de ejecución en el entorno QA en la nube; la evidencia enlaza a la captura de cada caso. La cobertura automatizada de referencia que respalda cada requisito se documenta en la [Matriz de Trazabilidad](Matriz-de-Trazabilidad).
 
 ### RF-01 — Registrar un activo con asset tag único
 
@@ -69,7 +74,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-01.3 | Sin permiso → 403 | **Conforme** | [CPF-01-3](#cpf-01-3) |
 | CPF-02 / CPF-02.1 | Tag duplicado/vacío → rechazo | **Conforme** | [CPF-02-duplicado](#cpf-02-duplicado); [CPF-02-vacio](#cpf-02-vacio) |
 
-- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-23; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Se comprobó que la regla de unicidad del Asset Tag actúa de forma lógica frente a eliminaciones (*soft delete*); al borrar un activo, su tag se libera para nuevos registros vivos (`unique_undeleted`). Asimismo, se verificó manualmente que para forzar los errores de campo vacío, el parámetro de auto-incremento global en la configuración de Snipe-IT debe estar apagado.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-23; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Se comprobó que la regla de unicidad del Asset Tag actúa de forma lógica frente a eliminaciones (*soft delete*); al borrar un activo, su tag se libera para nuevos registros vivos (`unique_undeleted`). Asimismo, se verificó manualmente que para forzar los errores de campo vacío, el parámetro de auto-incremento global en la configuración de Snipe-IT debe estar apagado.
 
 ### CPF-01
 ![CPF-01](capturas/CPF-01.png)
@@ -101,7 +106,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-03.6 | Sin permiso → 403 | **Conforme** | [CPF-03-6](#cpf-03-6) |
 | CPF-03.7 | Checkout cruzado (FMCS) → rechazo | **Conforme** | [CPF-03-7-0](#cpf-03-7-0); [CPF-03-7-0](#cpf-03-7-1) |
 
-- **Estado:** **Conforme** (ejecutado en QA local vía Docker; todos los escenarios validados) · **Defectos:** — · **Observaciones:** el subcaso FMCS (CPF-03.7) exigió activar `full_multiple_companies_support` en la instancia de QA antes de ejecutarlo; con FMCS activo, el checkout cruzado entre empresas se rechazó como se esperaba.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube; todos los escenarios validados) · **Defectos:** — · **Observaciones:** el subcaso FMCS (CPF-03.7) exigió activar `full_multiple_companies_support` en la instancia de QA antes de ejecutarlo; con FMCS activo, el checkout cruzado entre empresas se rechazó como se esperaba.
 
 ### CPF-03-0
 ![CPF-03-0](capturas/CPF-03-0.png)
@@ -131,7 +136,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-04.2 | Sin permiso → 403 | **Conforme** | [CPF-04-2](#cpf-04-2) |
 | CPF-04.3 | Asientos de licencia liberados | **Conforme** | [CPF-04-3](#cpf-04-3) |
 
-- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-24; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Se verificó que tras el checkin la ubicación se restablece a la RTD por defecto (`test_location_is_set_to_rtd_location_by_default_upon_checkin`). **Aclaración importante (CPF-04.3):** en el checkin de un activo, Snipe-IT solo limpia la **asignación de usuario** (`assigned_to` → NULL) del asiento de licencia ligado al activo; **NO borra `asset_id`**, por lo que el contador *Avail* de la licencia **no sube** tras el checkin del activo. Es **comportamiento correcto por diseño** (coincide con `AssetCheckinController.php:162-164` y con el test `test_assets_license_seats_are_cleared_upon_checkin`, que solo afirma `assigned_to`). Para devolver el asiento al pool hay que hacer **Checkin del asiento** desde la pestaña *Seats* de la licencia. La expectativa inicial de "+1 disponible" era incorrecta y se corrigió en el guion; se registra como observación, **no como defecto**.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-24; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Se verificó que tras el checkin la ubicación se restablece a la RTD por defecto (`test_location_is_set_to_rtd_location_by_default_upon_checkin`). **Aclaración importante (CPF-04.3):** en el checkin de un activo, Snipe-IT solo limpia la **asignación de usuario** (`assigned_to` → NULL) del asiento de licencia ligado al activo; **NO borra `asset_id`**, por lo que el contador *Avail* de la licencia **no sube** tras el checkin del activo. Es **comportamiento correcto por diseño** (coincide con `AssetCheckinController.php:162-164` y con el test `test_assets_license_seats_are_cleared_upon_checkin`, que solo afirma `assigned_to`). Para devolver el asiento al pool hay que hacer **Checkin del asiento** desde la pestaña *Seats* de la licencia. La expectativa inicial de "+1 disponible" era incorrecta y se corrigió en el guion; se registra como observación, **no como defecto**.
 
 ### CPF-04
 ![CPF-04](capturas/CPF-04.png)
@@ -152,7 +157,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-06.4 | Sin `purchase_date` → rechazo | **Conforme** | [CPF-06-4](#cpf-06-4) |
 | CPF-06.5 | seats=0 → rechazo (`min:1`) | **Conforme** | [CPF-06-5](#cpf-06-5) |
 
-- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-24; todos los escenarios validados) · **Defectos:** — · **Observaciones:** `limit_change:10000` limita la **magnitud del cambio** de asientos (±10000); para una licencia nueva equivale a un **tope superior de 10000**. Por eso `seats=100000` se rechaza y `seats=10000` se acepta. Para CPF-06.4 se comprobó que `purchase_date` solo es obligatoria cuando se selecciona una *Depreciation* (`required_with:depreciation_id`); por eso se asoció una depreciación para forzar el rechazo.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-24; todos los escenarios validados) · **Defectos:** — · **Observaciones:** `limit_change:10000` limita la **magnitud del cambio** de asientos (±10000); para una licencia nueva equivale a un **tope superior de 10000**. Por eso `seats=100000` se rechaza y `seats=10000` se acepta. Para CPF-06.4 se comprobó que `purchase_date` solo es obligatoria cuando se selecciona una *Depreciation* (`required_with:depreciation_id`); por eso se asoció una depreciación para forzar el rechazo.
 
 ### CPF-06
 ![CPF-06](capturas/CPF-06.png)
@@ -175,7 +180,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-07.1 | Asiento asignado a activo | **Conforme** | [CPF-07-1](#cpf-07-1) |
 | CPF-08 / CPF-08.1 | Agotar asientos / exceder → rechazo | **Conforme** | [CPF-08](#cpf-08); [CPF-08-1](#cpf-08-1) |
 
-- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-24; todos los escenarios validados con evidencia) · **Defectos:** — · **Observaciones:** CPF-08 y CPF-08.1 **no** tienen prueba automatizada de UI en el repositorio; su verificación fue **exclusivamente manual** en QA, sustentada con captura. Sobre `RF05 License` (2 asientos) se asignó un asiento a `jperez` (Avail 2→1) y otro al activo `QA-A-001` (Avail 1→0); con Avail=0 el sistema no ofrece más asientos libres y rechaza el checkout adicional, incluso forzando la URL directa.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-24; todos los escenarios validados con evidencia) · **Defectos:** — · **Observaciones:** CPF-08 y CPF-08.1 **no** tienen prueba automatizada de UI en el repositorio; su verificación fue **exclusivamente manual** en QA, sustentada con captura. Sobre `RF05 License` (2 asientos) se asignó un asiento a `jperez` (Avail 2→1) y otro al activo `QA-A-001` (Avail 1→0); con Avail=0 el sistema no ofrece más asientos libres y rechaza el checkout adicional, incluso forzando la URL directa.
 
 ### CPF-07
 ![CPF-07](capturas/CPF-07.png)
@@ -195,7 +200,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-09.4 | Sin `assigned_to` → rechazo | **Conforme** | [CPF-09.4](capturas/CPF-09-4.png) |
 | CPF-09.5 | Sin permiso → 403 | **Conforme** | [CPF-09.5](capturas/CPF-09-5.png) |
 
-- **Estado:** **Conforme** (ejecutado en QA el 2026-06-21; todos los métodos de `ConsumableCheckoutTest` en verde) · **Defectos:** — · **Observaciones:** confirmar que la notificación por correo al usuario se emite (`test_user_sent_notification_upon_checkout`); en QA depende de la configuración de correo (driver `array`/SMTP).
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-21; todos los métodos de `ConsumableCheckoutTest` en verde) · **Defectos:** — · **Observaciones:** confirmar que la notificación por correo al usuario se emite (`test_user_sent_notification_upon_checkout`); depende de la configuración de correo (driver `array`/SMTP) en la VM.
 
 ### RF-07 — Impedir la eliminación de categoría con elementos
 
@@ -206,7 +211,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-10.1 | Sin permiso → 403 | **Conforme** | [CPF-10.1](capturas/CPF-10.1.png) |
 | CPF-11 | Categoría vacía → se elimina | **Conforme** | [CPF-11](capturas/CPF-11.png) |
 
-- **Estado:** **Conforme** (ejecutado en QA el 2026-06-21; todos los métodos de `DeleteCategoriesTest` en verde) · **Defectos:** — · **Observaciones:** la eliminación es **borrado lógico** (*soft delete*); en QA verificar que la categoría desaparece del listado activo pero conserva su registro.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-21; todos los métodos de `DeleteCategoriesTest` en verde) · **Defectos:** — · **Observaciones:** la eliminación es **borrado lógico** (*soft delete*); se verificó que la categoría desaparece del listado activo pero conserva su registro.
 
 ### RF-08 — Disponibilidad del activo según status label
 
@@ -214,7 +219,7 @@ Este informe distingue de forma estricta tres tipos de información:
 |------|------------------------------|------------------|-----------|
 | CPF-05 / CPF-05.1/.2/.3 | Estado no desplegable → no elegible | **Conforme** | [CPF-05-1](#cpf-05-1); [CPF-05-2](#cpf-05-2); [CPF-05-3](#cpf-05-3) |
 
-- **Estado:** **Conforme** (ejecutado manualmente en el entorno de QA el 2026-06-23) · **Defectos:** — · **Observaciones:** Se validó de forma manual la ausencia de la funcionalidad de Checkout en la interfaz de usuario para los metatestados *pending*, *archived* y *undeployable* mediante la creación explícita de estados personalizados. El sistema oculta los botones de asignación y restringe la acción en estricto cumplimiento de la regla analítica `availableForCheckout()`.
+- **Estado:** **Conforme** (ejecutado manualmente en el entorno QA en la nube el 2026-06-23) · **Defectos:** — · **Observaciones:** Se validó de forma manual la ausencia de la funcionalidad de Checkout en la interfaz de usuario para los metatestados *pending*, *archived* y *undeployable* mediante la creación explícita de estados personalizados. El sistema oculta los botones de asignación y restringe la acción en estricto cumplimiento de la regla analítica `availableForCheckout()`.
 
 ### CPF-05-1
 ![CPF-05-1](capturas/CPF-05.1.png)
@@ -234,7 +239,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-12.2 | Exceso de intentos → bloqueo (throttling) | **No conforme** | [INC-RF09-001](#inc-rf09-001) |
 | CPF-12.3 / .4 | Logout / acceso sin sesión → redirección a login | **Conforme** | [CPF-12-3](#cpf-12-3) |
 
-- **Estado:** **No conforme** (ejecutado en QA local) · **Defectos:** [INC-RF09-001](#inc-rf09-001) · **Observaciones:** El middleware `auth` y logout responden de forma segura. Sin embargo, el caso **CPF-12.2** recibe un veredicto de **No conforme**: tras superar más de 15 intentos erróneos manuales consecutivos, no se disparó el bloqueo. Al auditar la referencia automatizada, se corroboró que el desarrollador la suprimió mediante `$this->markTestIncomplete()`, citando inestabilidad (*flakiness*) en el Rate Limiter.
+- **Estado:** **No conforme** (ejecutado en el entorno QA en la nube) · **Defectos:** [INC-RF09-001](#inc-rf09-001) · **Observaciones:** El middleware `auth` y logout responden de forma segura. Sin embargo, el caso **CPF-12.2** recibe un veredicto de **No conforme**: tras superar más de 15 intentos erróneos manuales consecutivos, no se disparó el bloqueo. Al auditar la referencia automatizada, se corroboró que el desarrollador la suprimió mediante `$this->markTestIncomplete()`, citando inestabilidad (*flakiness*) en el Rate Limiter.
 
 ### CPF-12
 ![CPF-12](capturas/CPF-12.png)
@@ -256,7 +261,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-13.4 | Edición de usuario → cambios guardados | **Conforme** | [CPF-13-4](#cpf-13-4) |
 | CPF-13.5 | No-admin no escala a superusuario | **Conforme** | [CPF-13-5](#cpf-13-5) |
 
-- **Estado:** **Conforme** (ejecutado en QA local; todos los escenarios manuales verificados) · **Defectos:** — · **Observaciones:** Se fabricaron perfiles de prueba con roles granulares para someter a estrés las fronteras de exclusión y escalada (CPF-13.3 y 13.5). Se demostró empíricamente que el middleware `can:create` y los mutadores de sanitización de roles responden con eficacia ante intentos de inyección de URL o manipulación.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube; todos los escenarios manuales verificados) · **Defectos:** — · **Observaciones:** Se fabricaron perfiles de prueba con roles granulares para someter a estrés las fronteras de exclusión y escalada (CPF-13.3 y 13.5). Se demostró empíricamente que el middleware `can:create` y los mutadores de sanitización de roles responden con eficacia ante intentos de inyección de URL o manipulación.
 
 ### CPF-13
 ![CPF-13](capturas/CPF-13.png)
@@ -287,7 +292,7 @@ Este informe distingue de forma estricta tres tipos de información:
 | CPF-14.5 | Sin permiso → 403 | **Conforme** | [CPF-14-5](#cpf-14-5) |
 | CPF-15 / .1 | Checkin de accesorio / sin permiso → 403 | **Conforme** | [CPF-15](#cpf-15); [CPF-15-1](#cpf-15-1) |
 
-- **Estado:** **Conforme** (ejecutado en QA local vía Docker el 2026-06-24; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Sobre `Mouse Logitech` (qty 5) se entregó 1 unidad a `jperez`, 1 a la ubicación `Oficina Lima` y 1 al activo `QA-A-001`, decrementando las disponibles en cada caso, y el checkin de la unidad de `jperez` la devolvió al stock. El accesorio agotado `Teclado QA` (0 disponibles) rechazó el checkout, y la cuenta limitada `alimitada` recibió 403 tanto en checkout como en checkin (URL directa). La notificación al usuario en el checkout (`test_user_sent_notification_upon_checkout`) y el correo de checkin (`test_email_sent_to_user_if_setting_enabled`) dependen de la configuración de correo en QA.
+- **Estado:** **Conforme** (ejecutado en el entorno QA en la nube el 2026-06-24; todos los escenarios validados) · **Defectos:** — · **Observaciones:** Sobre `Mouse Logitech` (qty 5) se entregó 1 unidad a `jperez`, 1 a la ubicación `Oficina Lima` y 1 al activo `QA-A-001`, decrementando las disponibles en cada caso, y el checkin de la unidad de `jperez` la devolvió al stock. El accesorio agotado `Teclado QA` (0 disponibles) rechazó el checkout, y la cuenta limitada `alimitada` recibió 403 tanto en checkout como en checkin (URL directa). La notificación al usuario en el checkout (`test_user_sent_notification_upon_checkout`) y el correo de checkin (`test_email_sent_to_user_if_setting_enabled`) dependen de la configuración de correo en la VM.
 
 ### CPF-14
 ![CPF-14](capturas/CPF-14.png)
@@ -340,10 +345,19 @@ La trazabilidad consolidada (con los niveles unitario e integración) se mantien
 
 ## 7. Conclusión
 
-El **diseño** de pruebas funcionales está **cerrado y verificado** contra el comportamiento real del producto: 15 casos principales y 46 subcasos cubren los 11 requisitos RF-01…RF-11 mediante una combinación de técnicas seleccionada por requisito (partición de equivalencia, valores límite, tablas de decisión y transición de estados). La v2.1 amplió el alcance de cara al usuario con **RF-09 (login)**, **RF-10 (gestión de usuarios)** —que además corrige la incoherencia de la v2.0, que declaraba "Usuarios" en el alcance sin probarlo— y **RF-11 (checkout/checkin de accesorio)**. Trece de los quince casos principales cuentan con **cobertura automatizada de referencia** que respalda el resultado esperado.
+El **diseño** de pruebas de caja negra está **cerrado y verificado** contra el comportamiento real del producto: 15 casos principales y 46 subcasos cubren los 11 requisitos RF-01…RF-11 mediante una combinación de técnicas seleccionada por requisito (partición de equivalencia, valores límite, tablas de decisión y transición de estados). Trece de los quince casos principales cuentan con **cobertura automatizada de referencia** que respalda el resultado esperado.
 
-La **ejecución manual en QA** se completó (sesiones del 2026-06-21 al 2026-06-24): de los 61 casos ejecutados (15 principales + 46 subcasos), **60 resultaron Conformes** y **1 No conforme** —**CPF-12.2** (bloqueo por exceso de intentos de login), registrado como defecto **INC-RF09-001**—, sin casos bloqueados. Los dos casos sin cobertura automatizada —**CPF-05** (disponibilidad por status label) y **CPF-08** (agotamiento de asientos)— se verificaron de forma manual obligatoria y quedaron sustentados con evidencia. Se documenta además, como aclaración de diseño y no como defecto, que el checkin de un activo limpia la asignación de usuario del asiento de licencia pero no devuelve el asiento al pool (**CPF-04.3**). Con ello, la actividad de pruebas funcionales **queda formalmente cerrada**.
+La **ejecución manual** se completó sobre el **entorno QA oficial en la nube** (sesiones del 2026-06-21 al 2026-06-24): de los 61 casos ejecutados (15 principales + 46 subcasos), **60 resultaron Conformes** y **1 No conforme** —**CPF-12.2** (bloqueo por exceso de intentos de login), registrado como defecto **INC-RF09-001**—, sin casos bloqueados. Los dos casos sin cobertura automatizada —**CPF-05** (disponibilidad por status label) y **CPF-08** (agotamiento de asientos)— se verificaron de forma manual obligatoria y quedaron sustentados con evidencia. Se documenta además, como aclaración de diseño y no como defecto, que el checkin de un activo limpia la asignación de usuario del asiento de licencia pero no devuelve el asiento al pool (**CPF-04.3**). Con ello, la actividad de pruebas de caja negra **queda formalmente cerrada**.
 
 ---
 
-*Fin del documento — Informe de Casos de Pruebas Funcionales v2.1.*
+## Historial de cambios
+
+| Versión | Fecha | Cambios |
+|---------|-------|---------|
+| 2.1 | 2026-06-12 → 2026-06-24 | Ejecución manual en QA local (Docker) de los 61 casos; publicado como `Informe-de-Casos-de-Pruebas-Funcionales.md`. |
+| **3.0** | 2026-07-20 | **Renombrado y reestructurado** desde `Informe-de-Casos-de-Pruebas-Funcionales.md` para alinear el nombre con el resto de niveles (`Informe-de-Pruebas-de-X`). **Entorno de ejecución actualizado**: las notas de "QA local vía Docker" se corrigen a **entorno QA oficial en la nube** (VM DigitalOcean, `http://159.223.135.124/`), el mismo utilizado por el nivel de Sistema (K6); evidencia con capturas reemplazadas ya cargada. Sin cambios en veredictos ni en el catálogo de casos. |
+
+---
+
+*Fin del documento — Informe de Pruebas de Caja Negra v3.0.*

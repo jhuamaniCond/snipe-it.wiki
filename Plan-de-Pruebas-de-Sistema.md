@@ -1,189 +1,175 @@
-# Plan de Pruebas de Sistema (E2E)
+# Plan de Pruebas de Sistema
 
-> Conforme a **ISO/IEC/IEEE 29119-3**. Nivel de **Sistema** del Modelo-V: **verificación** del sistema integrado completo contra sus requisitos, ejercitado de extremo a extremo (**E2E**) por la interfaz de usuario sobre el sistema **desplegado**. La ejecución y sus resultados se reportan en el [Informe de Pruebas de Sistema](Informe-de-Pruebas-de-Sistema).
+> Conforme a **ISO/IEC/IEEE 29119-3**. Nivel de **Sistema** del Modelo-V: **verificación** del sistema completo **desplegado**, desde su interfaz externa. Alcance: **tres atributos no funcionales** — **Seguridad, Desempeño y Fiabilidad** — todos medidos con **K6** como cliente **externo** contra el **entorno QA compartido en la nube**. Los resultados se reportan en el [Informe de Pruebas de Sistema](Informe-de-Pruebas-de-Sistema).
 
 | Campo | Detalle |
 |-------|---------|
-| **Documento** | Plan de Pruebas de Sistema (E2E) — Snipe-IT |
-| **Versión** | 2.0 (refina la v1.0 hacia E2E automatizado + no-funcional basado en riesgo) |
+| **Documento** | Plan de Pruebas de Sistema — Snipe-IT |
+| **Versión** | 4.0 (tres atributos oficiales; medición unificada con K6 contra la nube) |
 | **Hito / Sprint** | Hito 3 (Sprint 3–4) |
-| **Nivel de prueba** | Sistema (E2E, caja negra sobre el sistema desplegado) |
-| **Herramienta E2E** | **Laravel Dusk** (navegador real / ChromeDriver) — equivalente en el stack a Cypress/Playwright |
-| **Entorno** | App desplegada con **Docker Compose** (staging), MariaDB con datos de prueba |
-| **Estándar** | ISO/IEC/IEEE 29119-3 · modelo de calidad **ISO/IEC 25010** |
-| **Fecha** | 2026-07-08 |
+| **Nivel de prueba** | Sistema|
+| **Atributos oficiales** | **Seguridad**, **Desempeño** y **Fiabilidad** (ISO/IEC 25010, selección por riesgo) |
+| **Herramienta oficial** | **K6 `grafana/k6:1.0.0`** (cliente externo): verifica seguridad (checks HTTP), desempeño (carga con VUs) y fiabilidad (disponibilidad + manejo de errores) contra la URL pública |
+| **Entorno QA oficial** | **VM DigitalOcean** — Ubuntu 24.04 LTS · 1 vCPU · 1 GB RAM · 25 GB SSD — Docker Compose (Snipe-IT + MariaDB 11.4.7) → **http://159.223.135.124/** |
+| **Estándar** | ISO/IEC/IEEE 29119-3 · ISO/IEC 25010 |
+| **Fecha** | 2026-07-19 |
 
 ---
 
 ## 1. Introducción y objetivos
 
-Mientras las pruebas **unitarias** aíslan un método y las de **integración** validan las interfaces entre subsistemas por HTTP, las pruebas de **sistema** validan el **producto completo desplegado**, recorriendo **flujos de negocio de punta a punta (E2E)** tal como los ejecuta un usuario real en el navegador. Se verifica la funcionalidad **y** atributos **no funcionales** clave del sistema en ejecución.
+Las pruebas de sistema validan el **producto completo desplegado** desde su interfaz externa, en un entorno representativo. La verificación **funcional** del sistema ya está cubierta por los niveles previos (caja negra manual CPF del Hito 2, integración del Hito 3); este plan concentra el nivel de sistema en los **atributos no funcionales de mayor riesgo**, medidos sobre el **entorno QA en la nube** — el mismo que usa todo el equipo y que verá el docente.
 
 **Objetivos:**
-1. Verificar los **recorridos E2E** principales (login → crear activo → checkout → checkin → licencia → logout) sobre la aplicación desplegada.
-2. Verificar atributos **no funcionales** de alto riesgo (§6): **Seguridad, Rendimiento y Fiabilidad**.
-3. Confirmar que el sistema, desplegado vía **CI/CD**, se comporta según lo especificado en un entorno cercano a producción.
-
-> **Distinción con Aceptación:** este plan es **verificación** (¿cumple la especificación?). La **validación** frente a las necesidades del usuario (UAT / criterios de aceptación) se cubre en el *Plan de Pruebas de Aceptación*. Los mismos recorridos E2E pueden reutilizarse allí como criterios de aceptación.
+1. Verificar el atributo **Seguridad** (protección de rutas, cabeceras, sesión) con **K6** sobre la URL pública.
+2. Verificar el atributo **Desempeño** (latencia y **carga concurrente con K6**) sobre la URL pública.
+3. Verificar el atributo **Fiabilidad** (disponibilidad bajo carga sostenida y manejo controlado de errores) con **K6** sobre la URL pública.
+4. Confirmar que el sistema desplegado vía Docker en la nube se comporta según lo especificado.
 
 ---
 
 ## 2. Alcance
 
-### 2.1 En alcance
-- **E2E funcional** por la UI: autenticación, gestión de activos (crear, checkout, checkin), licencias y cierre de sesión.
-- **No funcional** a nivel sistema: **Seguridad, Rendimiento y Fiabilidad** (justificación en §6).
-- Ejecución sobre el **sistema desplegado** (Docker), no sobre `:memory:`.
+### 2.1 En alcance (oficial)
+- **Seguridad**, **Desempeño** y **Fiabilidad** a nivel de sistema, medidos con **K6** contra `http://159.223.135.124/`.
 
 ### 2.2 Fuera de alcance
-- Lógica interna de un método (nivel unidad) y contratos internos (nivel integración) — cubiertos en Hitos 2–3.
-- Integraciones externas reales (LDAP/SAML/MTA/S3) — se simulan o difieren.
-- Compatibilidad multi-navegador exhaustiva y portabilidad (bajo riesgo, §6). La **compatibilidad multi-motor de BD** ya se cubre con la matriz de CI (`tests-mysql/postgres/sqlite.yml`).
+- Funcionalidad interna (cubierta por unitarias/integración) y validación funcional por UI (cubierta por los CPF de caja negra manual).
+- Estrés a gran escala (la VM QA es compartida, 1 vCPU/1 GB; ver riesgos RS-05/RS-06).
+- Integraciones externas reales (LDAP/SAML/MTA).
+- **Automatización E2E por navegador**: retirada del alcance de este plan.
 
 ---
 
-## 3. Enfoque y herramienta (justificación por stack)
+## 3. Estrategia y herramientas
 
-El E2E recorre la app **por el navegador**. Como el stack es **PHP/Laravel**, la herramienta natural es **Laravel Dusk** (controla ChromeDriver, expresa los pasos en código PHP versionado junto a la app y se integra con GitHub Actions). Es el equivalente, para este stack, de **Cypress/Playwright/Selenium**. Igual que en integración (Supertest → PHPUnit `Feature`), **la herramienta depende del stack**.
+### 3.1 Arquitectura de medición: cliente FUERA del sistema bajo prueba
 
-- **Entorno E2E:** la app se levanta con `docker compose up -d` (staging); Dusk apunta a `APP_URL` y maneja su propia base de datos de prueba.
-- **Datos:** seeders/factories para el estado inicial (admin, catálogos) y un dataset de volumen para NF-PERF-02.
+```
+[PC del tester / CI]                         [VM DigitalOcean — QA]
+  K6 (cliente único) ─────── internet ─────►   Snipe-IT + MariaDB
+  genera las peticiones                        (sistema bajo prueba, SUT)
+```
 
----
+- La herramienta de prueba corre **fuera** de la VM.
+- En la VM **no se instala ninguna herramienta**: solo vive el SUT (app + BD en Docker).
 
-## 4. Escenarios E2E funcionales
+### 3.2 Herramienta oficial: K6 (para los tres atributos)
 
-> Cada escenario es un recorrido completo por la UI. Trazan a los requisitos funcionales (RF) ya diseñados en el Hito 2.
+**K6 no es solo un generador de carga.** Mediante `check()` sobre la respuesta HTTP (estado, cabeceras, cookies, cuerpo) verifica **seguridad** y **fiabilidad**; con usuarios virtuales (VUs) y umbrales (`thresholds`) mide **desempeño**. Por eso los tres atributos se cubren con una sola herramienta reproducible.
 
-| ID | Escenario E2E | Pasos (resumen) | Resultado esperado | RF |
-|----|---------------|-----------------|--------------------|----|
-| E2E-01 | Login válido | `/login` → credenciales admin → Entrar | Redirige al dashboard; sesión iniciada | RF-09 |
-| E2E-02 | Crear activo | Assets → Create → (model, status, tag) → Save | El activo aparece en el listado con su tag | RF-01 |
-| E2E-03 | Checkout de activo | Abrir activo → Checkout → destino usuario → Checkout | Ficha muestra "Checked out to"; estado Deployed | RF-02 |
-| E2E-04 | Checkin de activo | Abrir activo asignado → Checkin → confirmar | Activo disponible; sin asignación | RF-03 |
-| E2E-05 | Crear licencia con N asientos | Licenses → Create → Name+Category+Seats=N → Save | Licencia creada; pestaña Seats con N filas | RF-04 |
-| E2E-06 | Logout | Menú usuario → Logout | Redirige a `/login`; sesión cerrada | RF-09 |
+| Atributo | Cómo lo mide K6 | Script |
+|---|---|---|
+| **Seguridad** | `check()` sobre estado 302, cabeceras (`X-Frame-Options`…), cookie `httpOnly`, token CSRF | `k6-seguridad.js` |
+| **Desempeño** | VUs concurrentes, percentiles (p95), throughput, % de error, umbrales | `k6-desempeno.js` · `k6-perfil-carga.js` |
+| **Fiabilidad** | Disponibilidad (`http_req_failed`) bajo carga sostenida + 404 controlado | `k6-fiabilidad.js` |
 
-*(Estos escenarios refinan los casos SYS-01/SYS-02 de la v1.0 hacia recorridos E2E automatizables.)*
+Versión fijada **`grafana/k6:1.0.0`**, vía Docker en `tests/tests_k6/` (compose + wrapper `correr-k6.ps1` + README con reglas del grupo). Todos los scripts apuntan a `http://159.223.135.124/`.
 
----
+> `curl` puede usarse para una comprobación **manual puntual** (p. ej. inspeccionar una cabecera al vuelo), pero **no es la evidencia oficial**: toda la evidencia del Informe proviene de las corridas de **K6 contra la nube**.
 
-## 5. Trazabilidad de niveles (por qué E2E aporta algo distinto)
-
-| Recorrido | Unidad | Integración | **Sistema (E2E)** |
-|-----------|:------:|:-----------:|:-----------------:|
-| Checkout de activo | Método `checkOut()` | POST `hardware/{id}/checkout` (HTTP) | **El usuario navega y confirma en la UI real desplegada** |
-
-E2E valida lo que los niveles inferiores no pueden: **render de la UI, JavaScript (select2, datatables), sesión/cookies y el sistema realmente desplegado**.
+### 3.3 Reglas de ejecución del grupo
+1. K6 siempre desde la PC del tester (o CI), **nunca dentro de la VM**.
+2. **Todos los scripts = endpoints de solo lectura** (no llenan la BD); si se prueba escritura, planificar limpieza.
+3. Los perfiles de carga altos (≥50 VUs) saturan la VM compartida (~1 min): **coordinar** antes de ejecutarlos y no correrlos durante la sesión de otro compañero.
 
 ---
 
-## 6. Selección de pruebas NO funcionales y su fundamentación
+## 4. Selección de los tres atributos oficiales y fundamentación
 
-> **Pregunta:** ¿cuántos atributos no funcionales probar? **Respuesta: 3 características** — **Seguridad, Rendimiento y Fiabilidad** — seleccionadas por **riesgo** (ISO 29119 no exige probarlas todas: se prioriza por *probabilidad × impacto*), sobre el modelo de calidad **ISO/IEC 25010** y por su **observabilidad a nivel de sistema**.
+> Selección por **riesgo** (probabilidad × impacto) sobre **ISO/IEC 25010**, verificables de forma objetiva con K6 a nivel de sistema:
 
-### 6.1 Matriz de riesgo (ISO 25010 × riesgo)
+| Característica (25010) | Riesgo | Decisión |
+|---|---|---|
+| **Seguridad** | 🔴 Alto — datos de activos/usuarios, auth, permisos, FMCS, superficie web pública | ✅ **Atributo oficial 1** |
+| **Desempeño (eficiencia)** | 🔴 Alto — datatables e inventarios crecientes; medible objetivamente; incluye **concurrencia** vía K6 | ✅ **Atributo oficial 2** |
+| **Fiabilidad** | 🟠 Medio-Alto — disponibilidad del servicio compartido y manejo de errores frente a peticiones inválidas | ✅ **Atributo oficial 3** |
+| Usabilidad / Compatibilidad / Portabilidad | 🟢 Bajo (UI madura; web estándar; Docker) | ❌ Fuera |
+| Mantenibilidad | — | ❌ Se evalúa por cobertura unitaria (Hito 2, 85 %) |
 
-| Característica (ISO 25010) | Probabilidad de fallo | Impacto | Riesgo | Decisión |
-|---------------------------|-----------------------|---------|--------|----------|
-| **Seguridad** | Media-Alta — auth, permisos, FMCS, multiusuario, datos sensibles, superficie web | **Alto** — fuga/alteración de datos | 🔴 **ALTO** | ✅ **Incluir** |
-| **Rendimiento (eficiencia)** | Media — datatables, inventarios grandes, reportes | **Alto** — degrada la UX y el uso real | 🔴 **ALTO** | ✅ **Incluir** |
-| **Fiabilidad** | Media — throttling de login configurado, manejo de errores | Medio | 🟠 **MEDIO** | ✅ **Incluir** |
-| Usabilidad | Baja-Media — UI madura (AdminLTE) | Bajo-Medio | 🟡 Bajo-Medio | ➖ Se documenta, no se prioriza |
-| Compatibilidad | Baja — web estándar; BD ya cubierta por CI | Bajo | 🟢 Bajo | ❌ Fuera |
-| Portabilidad | Baja — Docker la resuelve | Bajo | 🟢 Bajo | ❌ Fuera |
-| Mantenibilidad | Se valida a nivel **unidad/cobertura** (Hito 2, 85 %) | — | — | ❌ Otro nivel |
-
-### 6.2 Fundamentación (por qué estas tres)
-
-1. **Seguridad — la de mayor impacto.** Snipe-IT gestiona **activos, licencias y datos de usuarios** con control de acceso por **políticas** y **multiempresa (FMCS)**. Un fallo compromete confidencialidad/integridad. El propio proyecto ya prioriza seguridad en su CI (**CodeQL**, **EthicalCheck**), lo que confirma que es un riesgo de primer orden.
-2. **Rendimiento — alto impacto en el uso real.** El sistema se apoya en **datatables** y listados que crecen con el inventario; tiempos de respuesta pobres degradan la operación. Es **medible objetivamente** a nivel de sistema.
-3. **Fiabilidad — riesgo medio, verificable y relevante.** La app tiene **throttling de login configurable** (`LOGIN_MAX_ATTEMPTS`/`LOGIN_LOCKOUT_DURATION`, RF-09/CPF-12.2) y páginas de error; verificar el bloqueo tras N intentos y el manejo de errores valida la robustez ante uso adverso.
-
-Se **descartan** Compatibilidad y Portabilidad (bajo riesgo: web estándar sobre Docker; además la compatibilidad de BD ya se ejercita en el CI) y **Mantenibilidad** (se evalúa por **cobertura unitaria**, ya lograda en el Hito 2). Esta selección focalizada cumple el principio de **pruebas basadas en riesgo** de ISO 29119: cobertura donde el riesgo lo justifica, sin dispersión.
-
-### 6.3 Casos no funcionales
-
-| ID | Característica | Caso | Método / Umbral | Resultado esperado |
-|----|---------------|------|-----------------|--------------------|
-| NF-SEC-01 | Seguridad | Acceso a ruta protegida sin sesión (`/hardware`) | Petición HTTP sin autenticar | **302 → `/login`**; no expone datos |
-| NF-SEC-02 | Seguridad | Acción sin permiso (usuario limitado) | E2E/HTTP a acción no autorizada | **403** / botón ausente |
-| NF-SEC-03 | Seguridad | Logout invalida la sesión | E2E: logout → volver a ruta protegida | Redirige a login (sesión inválida) |
-| NF-PERF-01 | Rendimiento | Tiempo de carga de páginas clave (login, dashboard, listado) | Medición HTTP (TTFB) en staging | **< 2 s** por página |
-| NF-PERF-02 | Rendimiento | Listado de activos con volumen (≈500 registros) | Medición con dataset sembrado | Respuesta **< 3 s** |
-| NF-REL-01 | Fiabilidad | Throttling de login | N+1 intentos fallidos (`LOGIN_MAX_ATTEMPTS`) | **Bloqueo/lockout** tras el umbral |
-| NF-REL-02 | Fiabilidad | Manejo de ruta inexistente | GET a URL inexistente | **404 controlado** (sin stacktrace) |
+**Fundamentación:** (1) **Seguridad** es el atributo de mayor impacto: Snipe-IT gestiona activos, licencias y usuarios con control de acceso por políticas y multiempresa; el propio proyecto la prioriza en CI (CodeQL). (2) **Desempeño** es el atributo con mayor efecto en la operación diaria y plenamente **cuantificable**; con **K6** se añade la dimensión de **carga concurrente** (VUs, p95, tasa de error). (3) **Fiabilidad** cierra la terna: en un servicio compartido interesa medir empíricamente que el sistema **se mantiene disponible bajo carga sostenida** (tasa de fallo del servidor) y que **maneja los errores de forma controlada** (404 sin filtrar trazas), ambas cosas medibles con K6 sin instrumentar el SUT. Esta selección aplica el principio de **pruebas basadas en riesgo** de ISO 29119.
 
 ---
 
-## 7. Entorno y dependencias
+## 5. Casos de prueba de sistema
+
+### 5.1 Atributo 1 — SEGURIDAD (`k6-seguridad.js`, 1 VU · 1 iteración)
+
+| ID | Caso | Método K6 | Resultado esperado |
+|----|------|-----------|--------------------|
+| NF-SEC-01 | Rutas protegidas sin sesión (`/`, `/hardware`) | `http.get({redirects:0})` + `check()` sobre estado y `Location` | **302 → `/login`**; cuerpo sin `asset_tag` (no expone datos) |
+| NF-SEC-hdr | Cabeceras de seguridad y sesión en `/login` | `check()` sobre `res.headers` y `res.cookies` | `X-Frame-Options: DENY` · `X-Content-Type-Options: nosniff` · `Referrer-Policy` presente · cookie `snipeit_session` **httpOnly** · cookie CSRF `XSRF-TOKEN` · campo `_token` en el formulario |
+| NF-SEC-02 | Acción sin permiso (usuario limitado) | Navegador/HTTP autenticado como `alimitada` (UAT, complementa) | **403** / control ausente |
+| NF-SEC-03 | Logout invalida la sesión | Navegador: logout → volver a ruta protegida (UAT, complementa) | Redirige a login |
+
+> Umbral: `checks: rate==1.0` (las 12 verificaciones de seguridad deben cumplirse). NF-SEC-02/03 se validan además en la UAT de aceptación por requerir sesión autenticada.
+
+### 5.2 Atributo 2 — DESEMPEÑO
+
+| ID | Caso | Método | Umbral |
+|----|------|--------|--------|
+| NF-PERF-K6-smoke | Carga base (validación del entorno de medición) | K6: 5 VUs × 30 s (`k6-desempeno.js`) | p95 < 2000 ms · errores < 1 % |
+| **NF-PERF-K6-1** | **Configuración mínima 1** | **K6: 20 VUs × 30 s** | p95 < 2000 ms · errores < 1 % |
+| **NF-PERF-K6-2** | **Configuración mínima 2** | **K6: 50 VUs × 45 s** | p95 < 2000 ms · errores < 1 % |
+| **NF-PERF-K6-3** | **Configuración mínima 3** | **K6: 100 VUs × 60 s** | p95 < 2000 ms · errores < 1 % |
+| **NF-PERF-K6-R** | **Escenario adicional de proyecto: RAMPA** (llegada escalonada del personal: 0→20→50→100→0 VUs, 30 s/tramo) | K6 `ramping-vus` | p95 < 2000 ms · errores < 1 % |
+
+> Por escenario se registran: **iteraciones, tiempo promedio, tiempo máximo, throughput (req/s), solicitudes exitosas, fallidas y % de errores** (requisito del docente), más p95 para el umbral. Script único parametrizado: `tests/tests_k6/k6-perfil-carga.js` (variable `PERFIL`). Escenario adicional justificado: en producción la carga **no aparece de golpe** — la rampa modela el patrón diario real de un sistema interno; alternativas documentadas: *spike* y *soak*.
+
+### 5.3 Atributo 3 — FIABILIDAD (`k6-fiabilidad.js`, 10 VUs · 45 s)
+
+| ID | Caso | Método K6 | Umbral / esperado |
+|----|------|-----------|-------------------|
+| NF-REL-01 | **Disponibilidad / madurez**: el sistema responde estable bajo carga moderada sostenida | K6 10 VUs × 45 s a `/login`; se mide `http_req_failed` | **Disponibilidad ≥ 99 %** (`http_req_failed` < 1 %) |
+| NF-REL-02 | **Tolerancia a fallos**: ruta inexistente | `http.get('/ruta-inexistente-k6')` + `check()` | **404 controlado**, sin stacktrace en el cuerpo |
+
+> Medición: los estados 200/302/404 se declaran como *respuestas controladas esperadas* (`http.expectedStatuses`), para que `http_req_failed` refleje solo fallos reales del servidor (5xx/timeout) = disponibilidad. Umbrales combinados: `http_req_failed: rate<0.01` y `checks: rate==1.0`.
+
+---
+
+## 6. Entorno y dependencias
 
 | Elemento | Configuración |
 |----------|---------------|
-| Despliegue | `docker compose up -d` (app + MariaDB) → `http://localhost:8000` (staging) |
-| Herramienta E2E | Laravel Dusk + ChromeDriver (headless en CI) |
-| Datos | Seeders/factories (admin, catálogos; dataset de volumen para NF-PERF-02) |
-| CI/CD | GitHub Actions: job E2E que levanta el contenedor y ejecuta Dusk (evidencia del despliegue automatizado) |
-| Medición NF | `curl -w` (tiempos/estados), revisión de cabeceras HTTP |
+| **Entorno QA oficial (SUT)** | VM DigitalOcean — Ubuntu 24.04 · 1 vCPU · 1 GB RAM · 25 GB SSD — Docker Compose (Snipe-IT + MariaDB 11.4.7) → `http://159.223.135.124/` |
+| Acceso administrativo | SSH con clave privada (PowerShell/OpenSSH); clave y credenciales **fuera del repositorio** (`.gitignore`), por canal privado del grupo |
+| Cliente de prueba (único) | K6 `1.0.0` vía Docker en la PC del tester (`tests/tests_k6/docker-compose.k6.yml` + `correr-k6.ps1`) — scripts: `k6-seguridad.js`, `k6-desempeno.js`, `k6-perfil-carga.js`, `k6-fiabilidad.js` |
+| Datos | Los mismos datos QA de los guiones (RF-02…RF-11); **todos** los scripts K6 usan **solo lectura** |
+| Entorno local (secundario) | `docker compose up -d` → `localhost:8000`, solo desarrollo/preparación |
+| CI/CD | GitHub Actions (suites de pruebas por push) |
 
 ---
 
-## 8. Criterios de entrada y salida
+## 7. Criterios de entrada y salida
 
 ### Entrada
-- [ ] App desplegada y accesible en staging (Docker).
-- [ ] Dusk instalado (`composer require --dev laravel/dusk`) y ChromeDriver disponible.
-- [ ] Usuario admin y catálogos sembrados.
+- [x] Entorno QA en nube desplegado, accesible y con datos cargados.
+- [x] Entorno K6 compartido con versión fijada (`1.0.0`) disponible para el grupo.
 
 ### Salida
-- [ ] E2E-01…E2E-06 ejecutados; 0 fallos bloqueantes.
-- [ ] NF-SEC/PERF/REL ejecutados; umbrales cumplidos o desviaciones registradas como incidentes.
-- [ ] Defectos en GitHub Issues; resultados en el **Informe de Pruebas de Sistema**.
+- [x] Casos de Seguridad (NF-SEC-01, NF-SEC-hdr) ejecutados con K6 contra la URL QA; 12/12 checks; sin defectos altos abiertos.
+- [x] Casos de Desempeño (**NF-PERF-K6**-smoke/1/2/3/R) ejecutados con K6 contra la URL QA; resultados registrados.
+- [x] Casos de Fiabilidad (NF-REL-01, NF-REL-02) ejecutados con K6 contra la URL QA; disponibilidad ≥ 99 % y 404 controlado.
+- [ ] Desviaciones registradas como incidentes (GitHub Issues) y resultados consolidados en el **Informe**.
 
 ---
 
-## 9. Riesgos
+## 8. Riesgos
 
 | ID | Riesgo | Mitigación |
 |----|--------|------------|
-| RS-01 | E2E frágiles ante cambios de UI (selectores) | Selectores estables (`@dusk`, ids), no textos volátiles |
-| RS-02 | Dependencia de ChromeDriver/entorno gráfico | Ejecutar headless; fijar versión de Chrome en CI |
-| RS-03 | Tiempos de rendimiento dependientes de la máquina | Medir en el entorno CI/staging estándar; reportar percentiles |
-| RS-04 | Datos residuales entre corridas | BD de prueba dedicada / reseteo por corrida |
+| RS-01 | Medición contaminada por correr el generador dentro del SUT | **Prohibido**: K6 siempre externo (§3.1) |
+| RS-02 | Tiempos dependientes de la red del tester | Reportar percentiles (p95) y n.º de muestras; misma versión K6 para todos |
+| RS-03 | Datos residuales de pruebas | Scripts K6 de **solo lectura**; escritura solo con plan de limpieza |
+| RS-04 | Sesiones simultáneas del grupo interfieren | Coordinar: no correr K6 durante caja negra manual de otro integrante |
+| RS-05 | VM de 1 GB se degrada bajo carga alta | Carga oficial = smoke (5 VUs); estrés solo coordinado, con swap/resize previo |
+| RS-06 | Caída del entorno QA cerca de la sustentación | Verificar 2 días antes; plan B: túnel `cloudflared` sobre Docker local |
 
 ---
 
-## 10. Trazabilidad
+## 9. Trazabilidad
 
-Los escenarios **E2E-0X** trazan a los **RF-XX** y a los casos funcionales **CPF-XX** (Matriz de Trazabilidad). Los casos **NF-*** trazan a atributos de **ISO/IEC 25010**.
-
----
-
-## Anexo A — Esqueleto de un test E2E en Laravel Dusk
-
-```php
-// tests/Browser/CheckoutAssetE2ETest.php
-class CheckoutAssetE2ETest extends DuskTestCase
-{
-    public function test_e2e_03_checkout_de_activo_a_usuario(): void
-    {
-        $this->browse(function (Browser $browser) {
-            $browser->visit('/login')
-                    ->type('username', 'admin')
-                    ->type('password', 'secret')
-                    ->press('Login')
-                    ->assertPathIs('/')                 // dashboard
-                    ->visit('/hardware')                // listado
-                    ->clickLink('QA-A-001')             // abrir activo
-                    ->clickLink('Checkout')
-                    ->select('checkout_to_type', 'user')
-                    ->type('assigned_user', 'jperez')
-                    ->press('Checkout')
-                    ->assertSee('Checked out');         // verificación E2E
-        });
-    }
-}
-```
+Los casos NF-SEC-* y NF-PERF-* trazan al atributo correspondiente de **ISO/IEC 25010** y a los requisitos de calidad del sistema; la validación funcional traza vía CPF-XX/INT-XX en la [Matriz de Trazabilidad](Matriz-de-Trazabilidad).
 
 ---
 
@@ -192,8 +178,14 @@ class CheckoutAssetE2ETest extends DuskTestCase
 | Versión | Fecha | Cambios |
 |---------|-------|---------|
 | 1.0 | 2026-06-12 | Plan inicial (categorías SYS-01…SYS-07). |
-| 2.0 | 2026-07-08 | Refinado a **E2E automatizado (Laravel Dusk)**; selección **no-funcional basada en riesgo** (ISO 25010): 3 características (Seguridad, Rendimiento, Fiabilidad) fundamentadas; escenarios E2E-01…06 y casos NF-*; entorno staging Docker + CI. |
+| 2.0 | 2026-07-08 | Refinado a E2E automatizado + selección no-funcional por riesgo (3 características). |
+| 2.1 | 2026-07-09 | Dos atributos oficiales (Seguridad + Desempeño) por indicación del docente; E2E reclasificado plus. |
+| 2.2 | 2026-07-09 | Entorno de staging oficial migrado a la nube (VM DigitalOcean). |
+| **3.0** | 2026-07-09 | **Reestructuración completa**: atributos oficiales + **K6 (`1.0.0` fijada, cliente externo)** como núcleo del plan, todo contra el entorno QA en nube; caso **NF-PERF-K6** (5 VUs × 30 s); reglas de ejecución del grupo; riesgos RS-01…06; **E2E desplazado al Anexo A** (plus opcional). |
+| 3.1 | 2026-07-09 | **Perfiles de carga oficiales del docente** (NF-PERF-K6-1/2/3: 20×30 s, 50×45 s, 100×60 s) + **escenario adicional de proyecto real NF-PERF-K6-R (rampa)** con justificación; métricas de registro por escenario (iteraciones, promedio, máximo, throughput, exitosas/fallidas, % errores). |
+| 3.2 | 2026-07-19 | **E2E retirado del plan** (decisión del grupo en la revisión final, en línea con el docente): se elimina el Anexo A y toda referencia; la validación funcional del sistema se cubre con CPF (caja negra manual) y UAT (aceptación). |
+| **4.0** | 2026-07-19 | **Tres atributos oficiales** (Seguridad, Desempeño, **Fiabilidad**) y **medición unificada con K6 como cliente externo contra la nube**. `curl` deja de ser evidencia oficial (solo verificación manual puntual). Seguridad y Fiabilidad pasan a scripts K6 propios (`k6-seguridad.js`, `k6-fiabilidad.js`) con `check()` sobre estado/cabeceras/cookies y disponibilidad/manejo de errores; NF-REL sube de complementario a atributo oficial 3. |
 
 ---
 
-*Fin del documento — Plan de Pruebas de Sistema (E2E). Ejecución y resultados en el Informe.*
+*Fin del documento — Plan de Pruebas de Sistema. Resultados en el Informe.*
