@@ -9,7 +9,6 @@
 - [Plan de Distribución](Plan-de-Distribución)
 - [Plan de Pruebas (maestro)](Plan-de-Pruebas)
 - [Plan Pruebas Unitarias](Plan-de-Pruebas-Unitarias)
-- [Plan Unitarias · Módulos Secundarios](Plan-de-Pruebas-Unitarias-‐-Módulos-Secundarios)
 - [Informe Pruebas Unitarias](Informe-de-Pruebas-Unitarias)
 - [Plan Pruebas Caja Negra](Plan-de-Pruebas-de-Caja-Negra)
 - [Informe Pruebas Caja Negra](Informe-de-Pruebas-de-Caja-Negra)
