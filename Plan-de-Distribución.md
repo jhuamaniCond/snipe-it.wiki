@@ -13,7 +13,7 @@
 | Wilson Josue Turpo Huanca | DevOps Engineer / CI/CD Specialist |
 | Juan Sergio Zeballos Perez | QA Automation Engineer 1 — AssetModel y User |
 | Anette Isabel Gallegos Condori | QA Automation Engineer 2 — License e Integración Transaccional |
-| Jherson David Imca Moncca | QA Automation Engineer 3 — Módulos Secundarios, Permisos y Cifrado |
+| Jherson David Inca Moncca | QA Automation Engineer 3 — Módulos Secundarios, Permisos y Cifrado |
 | Jhastyn Jefferson Payehuanca Riquelme | Documentación Técnica / Wiki / QA Analyst |
 
 ## Organización de Responsabilidades del Sprint 2
